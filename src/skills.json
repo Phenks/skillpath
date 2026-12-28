@@ -1,0 +1,1972 @@
+[
+  {
+    "id": 0,
+    "level": 0,
+    "name": "Single Bounce",
+    "desc": "Ein Sprung pro Seildrehung, ohne Zwischenhüpfer",
+    "goal": "100 am Stück",
+    "url": "https://www.youtube.com/watch?v=X8t-1XPle5A",
+    "unit": "Wiederholungen",
+    "parents": [],
+    "sources": [],
+    "basicOrder": 0
+  },
+  {
+    "id": 1,
+    "level": 0,
+    "name": "Boxer Step",
+    "desc": "Gewicht wechselt von einem Fuß auf den anderen, wie beim Boxen",
+    "goal": "1 Minute ohne Fehler",
+    "url": "https://www.youtube.com/watch?v=SsPKTfPNmuE",
+    "unit": "Sekunden",
+    "parents": [
+      0
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ],
+    "basicOrder": 3
+  },
+  {
+    "id": 27,
+    "name": "Alternating Step",
+    "desc": "Bei jedem Seildurchschlag auf dem anderen Fuß landen",
+    "goal": "40 Schritte",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=p0P_F4sfbNU",
+    "level": 0,
+    "parents": [
+      0
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ],
+    "basicOrder": 1
+  },
+  {
+    "id": 3,
+    "level": 0,
+    "name": "Side Straddle",
+    "desc": "Füße abwechselnd gegrätscht und geschlossen (Hampelmann)",
+    "goal": "20 Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=lgGPkb9cmlI",
+    "unit": "Wiederholungen",
+    "parents": [
+      0
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ],
+    "basicOrder": 4
+  },
+  {
+    "id": 4,
+    "level": 0,
+    "name": "Forward Straddle",
+    "desc": "Füße wechseln in Schrittstellung vor und zurück",
+    "goal": "20 Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=ZQWNoIRO-mE",
+    "unit": "Wiederholungen",
+    "parents": [
+      0
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ],
+    "basicOrder": 6
+  },
+  {
+    "id": 28,
+    "name": "Bell Jump",
+    "desc": "Beidbeinig vor und zurück über eine gedachte Linie springen",
+    "goal": "20 Sprünge",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=z2ktpARV1qE",
+    "level": 0,
+    "parents": [
+      0
+    ],
+    "sources": [],
+    "basicOrder": 7
+  },
+  {
+    "id": 29,
+    "name": "Skier",
+    "desc": "Beide Füße zusammen seitlich hin und her versetzen",
+    "goal": "20 Sprünge",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=pwChCKLLwN8",
+    "level": 0,
+    "parents": [
+      0
+    ],
+    "sources": [],
+    "basicOrder": 9
+  },
+  {
+    "id": 30,
+    "name": "Single Leg Bounce",
+    "desc": "Mehrere Sprünge auf einem Fuß, dann den Fuß wechseln",
+    "goal": "10 je Bein",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=SD9_ZuQ9MXk",
+    "level": 0,
+    "parents": [
+      0
+    ],
+    "sources": [],
+    "basicOrder": 10
+  },
+  {
+    "id": 2,
+    "level": 0,
+    "name": "High Knee",
+    "desc": "Laufen auf der Stelle, Knie bis Hüfthöhe",
+    "goal": "30 Sekunden",
+    "url": "https://www.youtube.com/watch?v=54lcp12pSxA",
+    "unit": "Sekunden",
+    "parents": [
+      27
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ],
+    "basicOrder": 11
+  },
+  {
+    "id": 31,
+    "name": "Toe Catch",
+    "desc": "Das Seil unter den Fußspitzen stoppen und kontrolliert neu starten",
+    "goal": "5 Stopps",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=78OzKDQKx8c",
+    "level": 0,
+    "parents": [
+      0
+    ],
+    "sources": [],
+    "basicOrder": 12
+  },
+  {
+    "id": 32,
+    "name": "Twister",
+    "desc": "Füße und Hüfte abwechselnd nach links und rechts drehen",
+    "goal": "20 Sprünge",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=RzROgDQ1iiM",
+    "level": 1,
+    "parents": [
+      0
+    ],
+    "sources": [],
+    "basicOrder": 13
+  },
+  {
+    "id": 33,
+    "name": "Heel Tap",
+    "desc": "Eine Ferse vorn auftippen, dann die Seite wechseln",
+    "goal": "10 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Es0ZHtzQzQI",
+    "level": 1,
+    "parents": [
+      27
+    ],
+    "sources": []
+  },
+  {
+    "id": 34,
+    "name": "Heel Toe Step",
+    "desc": "Ferse und Fußspitze im Wechsel aufsetzen",
+    "goal": "10 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=N-7xwJBTRpg",
+    "level": 1,
+    "parents": [
+      33
+    ],
+    "sources": []
+  },
+  {
+    "id": 35,
+    "name": "Mummy Kicks",
+    "desc": "Abwechselnd ein fast gestrecktes Bein flach nach vorn führen",
+    "goal": "20 Kicks",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=kkrCpGx5Fdc",
+    "level": 1,
+    "parents": [
+      27
+    ],
+    "sources": []
+  },
+  {
+    "id": 36,
+    "name": "Can-Can",
+    "desc": "Knie anheben und beim nächsten Sprung nach vorne kicken",
+    "goal": "5 Folgen je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=cZKS9wPRNVQ",
+    "level": 1,
+    "parents": [
+      2,
+      35
+    ],
+    "sources": []
+  },
+  {
+    "id": 37,
+    "name": "Straddle Cross",
+    "desc": "Aus der Grätsche die Füße über Kreuz setzen, vorderes Bein wechseln",
+    "goal": "10 Wechsel",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=9hQwkXDM7Uw",
+    "level": 1,
+    "parents": [
+      3
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=9hQwkXDM7Uw"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Boxer Kick",
+    "desc": "Den Boxer Step mit einem kurzen Kick des freien Fußes verbinden",
+    "goal": "10 Kicks je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=FGBKPyvFewI&t=106s",
+    "level": 1,
+    "parents": [
+      1,
+      27
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=FGBKPyvFewI&t=106s"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Shuffle",
+    "desc": "Im Wechsel einen Fuß vorziehen und den anderen zurückgleiten lassen",
+    "goal": "20 Schritte",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=I0dzlQmCnDs",
+    "level": 1,
+    "parents": [
+      4,
+      27
+    ],
+    "sources": []
+  },
+  {
+    "id": 40,
+    "name": "Running Man",
+    "desc": "Knie anheben und beim Absetzen den anderen Fuß zurückziehen",
+    "goal": "10 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=pPcGRqOe7Is",
+    "level": 1,
+    "parents": [
+      2,
+      39
+    ],
+    "sources": []
+  },
+  {
+    "id": 41,
+    "name": "Polly Pocket (X-Step)",
+    "desc": "Die Schritte diagonal kreuzen und wieder öffnen",
+    "goal": "10 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=-auY6SP_oTg",
+    "level": 1,
+    "parents": [
+      27
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=-auY6SP_oTg"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Grapevine",
+    "desc": "Seitwärts bewegen und dabei einen Fuß hinter dem anderen kreuzen",
+    "goal": "4 Bahnen je Richtung",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=_fkAWtSzDqo",
+    "level": 1,
+    "parents": [
+      29,
+      37
+    ],
+    "sources": []
+  },
+  {
+    "id": 43,
+    "name": "Wounded Duck Shuffle",
+    "desc": "Fersen und Fußspitzen im Shuffle ein- und ausdrehen",
+    "goal": "10 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=FGBKPyvFewI&t=296s",
+    "level": 1,
+    "parents": [
+      39
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=FGBKPyvFewI&t=296s"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Running Man Cross Step",
+    "desc": "Beim Running Man mit einem gekreuzten Schritt die Seite wechseln",
+    "goal": "8 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=FGBKPyvFewI&t=458s",
+    "level": 1,
+    "parents": [
+      40,
+      37
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=FGBKPyvFewI&t=458s"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Speed Sprint",
+    "desc": "Im Laufschritt kurze, schnelle Seildurchschläge zählen",
+    "goal": "30 Sekunden",
+    "unit": "Sekunden",
+    "url": "https://www.youtube.com/watch?v=auixIraaQrs",
+    "demo": true,
+    "level": 1,
+    "parents": [
+      27
+    ],
+    "sources": []
+  },
+  {
+    "id": 46,
+    "name": "Windmill",
+    "desc": "Die Seilschlaufe neben dem Körper gleichmäßig kreisen lassen",
+    "goal": "10 Kreise je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=M1oQG4yALyY",
+    "level": 2,
+    "parents": [
+      0
+    ],
+    "sources": [],
+    "basicOrder": 2
+  },
+  {
+    "id": 5,
+    "level": 2,
+    "name": "Side Swing (Swing to Open)",
+    "desc": "Seil einmal neben dem Körper schwingen, dann normal springen",
+    "goal": "10 im Wechsel links und rechts",
+    "url": "https://www.youtube.com/watch?v=KPugD2infRM",
+    "unit": "Wiederholungen",
+    "parents": [
+      46
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ],
+    "basicOrder": 5
+  },
+  {
+    "id": 6,
+    "level": 2,
+    "name": "Swing, Swing to Open",
+    "desc": "Zwei Swings links und rechts, dann ein Sprung",
+    "goal": "10 Folgen",
+    "url": "https://www.youtube.com/watch?v=KZNCbq1Qrak",
+    "unit": "Wiederholungen",
+    "parents": [
+      5
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ],
+    "basicOrder": 8
+  },
+  {
+    "id": 47,
+    "name": "Southpaw",
+    "desc": "Boxer Step mit seitlichen Schwüngen verbinden und wieder öffnen",
+    "goal": "5 Folgen je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=_oGIgQeOaJo",
+    "level": 2,
+    "parents": [
+      1,
+      6
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=_oGIgQeOaJo"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Swing Kick",
+    "desc": "Beim Seitenschwung einen Kick einbauen und im Takt weiterspringen",
+    "goal": "5 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=O3d-BPAh7Zo",
+    "demo": true,
+    "level": 2,
+    "parents": [
+      5,
+      35
+    ],
+    "sources": []
+  },
+  {
+    "id": 7,
+    "level": 2,
+    "name": "Cross (Criss Cross)",
+    "desc": "Arme vor dem Bauch kreuzen und durch die Schlaufe springen",
+    "goal": "10 Crosses im Wechsel mit Open",
+    "url": "https://www.youtube.com/watch?v=j4w3AtORTEg",
+    "unit": "Wiederholungen",
+    "parents": [
+      0
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ],
+    "basicOrder": 14
+  },
+  {
+    "id": 8,
+    "level": 2,
+    "name": "Swing to Cross",
+    "desc": "Side Swing und direkt in den Cross",
+    "goal": "10 Folgen",
+    "url": "https://www.youtube.com/watch?v=729mFsjlkGY",
+    "unit": "Wiederholungen",
+    "parents": [
+      5,
+      7
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ]
+  },
+  {
+    "id": 9,
+    "level": 2,
+    "name": "Rückwärts springen (Backwards Open)",
+    "desc": "Seil dreht von vorne nach hinten",
+    "goal": "50 am Stück",
+    "url": "https://www.youtube.com/watch?v=v7zCjbnPx78",
+    "unit": "Wiederholungen",
+    "parents": [
+      0
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ],
+    "basicOrder": 15
+  },
+  {
+    "id": 10,
+    "level": 2,
+    "name": "Swing 180",
+    "desc": "Side Swing mit halber Drehung, von vorwärts zu rückwärts und zurück",
+    "goal": "5 auf jede Seite",
+    "url": "https://www.youtube.com/watch?v=qv0zVRWkI6I",
+    "unit": "Wiederholungen",
+    "parents": [
+      5,
+      9
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Backwards Cross",
+    "desc": "Bei rückwärts laufendem Seil kreuzen und wieder öffnen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=xVM-Luzjnpg",
+    "level": 2,
+    "parents": [
+      7,
+      9
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=xVM-Luzjnpg"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Switch Cross",
+    "desc": "Bei aufeinanderfolgenden Crosses den oberen Arm wechseln",
+    "goal": "6 Wechsel",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=CFyD5T_G9D0",
+    "level": 2,
+    "parents": [
+      7
+    ],
+    "sources": []
+  },
+  {
+    "id": 51,
+    "name": "Side Swing Switch Cross",
+    "desc": "Aus dem Seitenschwung kreuzen und direkt die Armposition tauschen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=-RA2iWsV6Os",
+    "level": 2,
+    "parents": [
+      8,
+      50
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=-RA2iWsV6Os"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Side Swing 360",
+    "desc": "Während der ganzen Drehung das Seil seitlich führen und wieder öffnen",
+    "goal": "3 je Richtung",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Tc9MrzItjAc",
+    "level": 2,
+    "parents": [
+      10
+    ],
+    "sources": []
+  },
+  {
+    "id": 53,
+    "name": "Full Turn",
+    "desc": "Zwei halbe Richtungswechsel zu einer kompletten Drehung verbinden",
+    "goal": "5 Drehungen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=h_MGxV40Fdo",
+    "level": 2,
+    "parents": [
+      10
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=JnoujX4Idn0"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Step Through",
+    "desc": "Durch die gehaltene Seilschlaufe steigen und wieder ausschwingen",
+    "goal": "5 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=hLtwzXTDNXQ&t=73s",
+    "level": 3,
+    "parents": [
+      31
+    ],
+    "sources": []
+  },
+  {
+    "id": 55,
+    "name": "Foot Catch Reverse",
+    "desc": "Seil am Fuß abfangen und in Gegenrichtung lösen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=8ZwUs6qwadc",
+    "level": 3,
+    "parents": [
+      31,
+      9
+    ],
+    "sources": []
+  },
+  {
+    "id": 56,
+    "name": "Dragon Roll",
+    "desc": "Seil über den Kopf führen und vor dem Körper in die Drehung mitnehmen",
+    "goal": "5 saubere Ausgänge",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=qUjhwBLw5qM",
+    "level": 3,
+    "parents": [
+      10
+    ],
+    "sources": []
+  },
+  {
+    "id": 57,
+    "name": "Wrist Wrap",
+    "desc": "Das Seil am Handgelenk aufrollen und direkt abwickeln",
+    "goal": "5 je Hand",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=_iAZUmNnuGc",
+    "level": 3,
+    "parents": [
+      46
+    ],
+    "sources": []
+  },
+  {
+    "id": 58,
+    "name": "Arm Wrap",
+    "desc": "Das Seil um einen Arm führen und in den Schwung zurücklösen",
+    "goal": "5 je Arm",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=3q0CVSd8EnA",
+    "level": 3,
+    "parents": [
+      46
+    ],
+    "sources": []
+  },
+  {
+    "id": 59,
+    "name": "Leg Wrap",
+    "desc": "Die Schlaufe um ein Bein führen und kontrolliert öffnen",
+    "goal": "5 je Bein",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=2mTSBElHLpY",
+    "level": 3,
+    "parents": [
+      5
+    ],
+    "sources": []
+  },
+  {
+    "id": 60,
+    "name": "Body Wrap",
+    "desc": "Das Seil um den Rumpf legen und in die Ausgangsrichtung zurückführen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=namswWtRGdk",
+    "level": 3,
+    "parents": [
+      58
+    ],
+    "sources": []
+  },
+  {
+    "id": 61,
+    "name": "Swing Crossover Wrap",
+    "desc": "Aus dem Seitenschwung kreuzen und die Schlaufe am Arm aufnehmen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=216s",
+    "level": 3,
+    "parents": [
+      8,
+      58
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=216s"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Cross Leg Wrap",
+    "desc": "Das Seil bei gekreuzter Beinstellung um das Bein führen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=668s",
+    "level": 3,
+    "parents": [
+      59
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=668s"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Between Leg Stall",
+    "desc": "Die Seilbewegung zwischen den Beinen stoppen und neu einleiten",
+    "goal": "5 Stopps",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=796s",
+    "level": 3,
+    "parents": [
+      59
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=796s"
+    ]
+  },
+  {
+    "id": 64,
+    "name": "Squat Jump",
+    "desc": "Einen beidbeinigen Sprung mit einer Kniebeuge verbinden",
+    "goal": "5 Wiederholungen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=tXNi2ycwJYY",
+    "demo": true,
+    "level": 3,
+    "parents": [
+      0
+    ],
+    "sources": []
+  },
+  {
+    "id": 65,
+    "name": "Split Squat Jump",
+    "desc": "Aus der Schrittstellung abspringen und das vordere Bein wechseln",
+    "goal": "4 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=3FY3ZMQvqRQ",
+    "demo": true,
+    "level": 3,
+    "parents": [
+      4,
+      64
+    ],
+    "sources": []
+  },
+  {
+    "id": 66,
+    "name": "Side Swing Squat",
+    "desc": "In der Kniebeuge den Seitenschwung fortsetzen und wieder öffnen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=9Gjdx6LSRp8",
+    "demo": true,
+    "level": 3,
+    "parents": [
+      5,
+      64
+    ],
+    "sources": []
+  },
+  {
+    "id": 11,
+    "level": 4,
+    "name": "Double Under",
+    "desc": "Ein Sprung, zwei Seildrehungen",
+    "goal": "10 am Stück",
+    "url": "https://www.youtube.com/watch?v=QvGT8nr2G1o",
+    "unit": "Wiederholungen",
+    "parents": [
+      0
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=_7cpagB7WUg"
+    ]
+  },
+  {
+    "id": 67,
+    "name": "Double Under · Side–Open",
+    "desc": "Im selben Sprung seitlich schwingen und einmal offen durchspringen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=pOa4JbCdZ2U",
+    "level": 4,
+    "parents": [
+      5,
+      11
+    ],
+    "sources": []
+  },
+  {
+    "id": 68,
+    "name": "Double Under · Side–Cross",
+    "desc": "Erste Drehung neben dem Körper, zweite mit gekreuzten Armen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=gFTF25ltxc0",
+    "level": 4,
+    "parents": [
+      8,
+      67
+    ],
+    "sources": []
+  },
+  {
+    "id": 12,
+    "level": 4,
+    "name": "EB",
+    "desc": "Ein Arm vor dem Bauch, einer hinter dem Rücken gekreuzt",
+    "goal": "5 im Wechsel mit Open",
+    "url": "https://www.youtube.com/watch?v=HldJYad8bCY",
+    "unit": "Wiederholungen",
+    "parents": [
+      7
+    ],
+    "sources": []
+  },
+  {
+    "id": 69,
+    "name": "EB Swing",
+    "desc": "Einen Arm hinter den Rücken führen und seitlich weiterschwingen",
+    "goal": "5 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=UtBbaBe86VY",
+    "level": 4,
+    "parents": [
+      5,
+      12
+    ],
+    "sources": []
+  },
+  {
+    "id": 70,
+    "name": "EB Cross",
+    "desc": "Vom EB in den vorderen Cross wechseln",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=BFSSD8V8zPI",
+    "level": 4,
+    "parents": [
+      12
+    ],
+    "sources": []
+  },
+  {
+    "id": 71,
+    "name": "Swing Cross to EB",
+    "desc": "Seitenschwung, Cross und EB ohne Zwischensprung verbinden",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=HUxwGCFO1x8",
+    "level": 4,
+    "parents": [
+      8,
+      12
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=HUxwGCFO1x8"
+    ]
+  },
+  {
+    "id": 13,
+    "level": 4,
+    "name": "Toad",
+    "desc": "Ein Arm kreuzt unter dem angehobenen gegenüberliegenden Bein durch",
+    "goal": "5 auf jeder Seite",
+    "url": "https://www.youtube.com/watch?v=KW0YuQrKM7I",
+    "unit": "Wiederholungen",
+    "parents": [
+      7,
+      2
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=s_3B5joFomc"
+    ]
+  },
+  {
+    "id": 14,
+    "level": 4,
+    "name": "Crougar (Leg Over)",
+    "desc": "Gleichseitiger Arm greift unter dem angehobenen Bein durch",
+    "goal": "5 auf jeder Seite",
+    "url": "https://www.youtube.com/watch?v=C4DAV4rUVHM",
+    "unit": "Wiederholungen",
+    "parents": [
+      2
+    ],
+    "sources": []
+  },
+  {
+    "id": 72,
+    "name": "Inverse Toad",
+    "desc": "Den Untergriff des Toad aus der umgekehrten Richtung ansetzen",
+    "goal": "5 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=bxwK9rdIhYY",
+    "level": 4,
+    "parents": [
+      13
+    ],
+    "sources": []
+  },
+  {
+    "id": 73,
+    "name": "Elephant",
+    "desc": "Unter dem angehobenen Bein kreuzen und anschließend wieder öffnen",
+    "goal": "5 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=fcNu9lhErmo",
+    "level": 4,
+    "parents": [
+      13,
+      14
+    ],
+    "sources": []
+  },
+  {
+    "id": 15,
+    "level": 4,
+    "name": "Caboose",
+    "desc": "In die Hocke, Hände hinter den Knien kreuzen, Seil vorne überspringen",
+    "goal": "3 sauber mit Ausgang",
+    "url": "https://www.youtube.com/watch?v=MWHNW4c5Ovk",
+    "unit": "Wiederholungen",
+    "parents": [
+      7,
+      64
+    ],
+    "sources": [
+      "https://www.thejumpropecoachchris.com/beginner"
+    ]
+  },
+  {
+    "id": 16,
+    "level": 4,
+    "name": "In den Liegestütz (Push-up)",
+    "desc": "Aus dem Springen in den Liegestütz und wieder hoch",
+    "goal": "3 ohne Abbruch",
+    "url": "https://www.youtube.com/watch?v=FaMM7kTefrU",
+    "unit": "Wiederholungen",
+    "parents": [
+      64
+    ],
+    "sources": []
+  },
+  {
+    "id": 74,
+    "name": "Awesome Annie",
+    "desc": "Crougar und Toad im Wechsel verbinden",
+    "goal": "4 Wechsel je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=jJMZgqH7ZLE",
+    "level": 4,
+    "parents": [
+      13,
+      14
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=HAzno98EiyA"
+    ]
+  },
+  {
+    "id": 75,
+    "name": "Basic Rope Toss",
+    "desc": "Das Seil hochwerfen, beide Griffe wieder fassen und starten",
+    "goal": "5 Fänge",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=XmJOe3PlXoU&t=15s",
+    "level": 5,
+    "parents": [
+      5
+    ],
+    "sources": []
+  },
+  {
+    "id": 76,
+    "name": "Basic Release",
+    "desc": "Einen Griff kurz freigeben und im Schwung wieder aufnehmen",
+    "goal": "5 Fänge",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=k-Sz1dQkWXs",
+    "level": 5,
+    "parents": [
+      5
+    ],
+    "sources": []
+  },
+  {
+    "id": 21,
+    "level": 5,
+    "name": "Mic Release",
+    "desc": "Einen Griff loslassen, um die Hand kreisen lassen und wieder fangen",
+    "goal": "5 auf jeder Seite",
+    "url": "https://www.youtube.com/watch?v=BsqZo8YFx-E",
+    "unit": "Wiederholungen",
+    "parents": [
+      76
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=BsqZo8YFx-E"
+    ]
+  },
+  {
+    "id": 77,
+    "name": "EB Wrap",
+    "desc": "Das Seil aus der EB-Position um den Arm wickeln und öffnen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=jFrztzWmI80",
+    "level": 5,
+    "parents": [
+      12,
+      58
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=417s"
+    ]
+  },
+  {
+    "id": 78,
+    "name": "Behind the Back Arm Wrap",
+    "desc": "Den Arm hinter dem Rücken in die Wicklung führen und lösen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=417s",
+    "level": 5,
+    "parents": [
+      77
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=417s"
+    ]
+  },
+  {
+    "id": 79,
+    "name": "Backward Cross Wrap",
+    "desc": "Aus dem Rückwärts-Cross in eine Wicklung wechseln",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=474s",
+    "level": 5,
+    "parents": [
+      49,
+      61
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=474s"
+    ]
+  },
+  {
+    "id": 80,
+    "name": "Phone Call Stall",
+    "desc": "Einen Griff neben das Ohr führen und den Schwung kurz stoppen",
+    "goal": "5 Stopps",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=928s",
+    "level": 5,
+    "parents": [
+      63
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=928s"
+    ]
+  },
+  {
+    "id": 81,
+    "name": "Toad Wrap",
+    "desc": "Die Toad-Position nutzen, um das Seil am Bein aufzunehmen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=ViYLcKl9CAo",
+    "level": 5,
+    "parents": [
+      13,
+      59
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=ViYLcKl9CAo"
+    ]
+  },
+  {
+    "id": 82,
+    "name": "Crougar Wrap",
+    "desc": "Aus dem Crougar die Schlaufe am angehobenen Bein führen und lösen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=XT43hEWvmbE",
+    "level": 5,
+    "parents": [
+      14,
+      59
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=XT43hEWvmbE"
+    ]
+  },
+  {
+    "id": 83,
+    "name": "Under Leg Wrap",
+    "desc": "Die Wicklung unter dem angehobenen Bein einleiten und zurückführen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=XT43hEWvmbE",
+    "level": 5,
+    "parents": [
+      82
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=XT43hEWvmbE"
+    ]
+  },
+  {
+    "id": 84,
+    "name": "Snake Release",
+    "desc": "Den freien Griff in einer fließenden Kurve zurück zur Hand führen",
+    "goal": "3 Fänge",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Awcpvrwo-uc",
+    "level": 5,
+    "parents": [
+      76
+    ],
+    "sources": []
+  },
+  {
+    "id": 85,
+    "name": "Mamba",
+    "desc": "Den Griff aus dem Anwurf in die Mamba-Bewegung führen und fangen",
+    "goal": "3 Fänge",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=WHdgYdFiE1k",
+    "level": 5,
+    "parents": [
+      21
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=WHdgYdFiE1k"
+    ]
+  },
+  {
+    "id": 86,
+    "name": "Mic to Swing Cross",
+    "desc": "Nach dem Mic direkt seitlich schwingen und über Kreuz springen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=HuLazSDvTvw&t=121s",
+    "level": 5,
+    "parents": [
+      21,
+      8
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=HuLazSDvTvw&t=121s"
+    ]
+  },
+  {
+    "id": 87,
+    "name": "Mic to EB Swing",
+    "desc": "Nach dem Fang ohne Pause in den EB Swing wechseln",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=HuLazSDvTvw&t=154s",
+    "level": 5,
+    "parents": [
+      21,
+      69
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=HuLazSDvTvw&t=154s"
+    ]
+  },
+  {
+    "id": 88,
+    "name": "Backward EB",
+    "desc": "Bei rückwärts laufendem Seil einen Arm hinter den Rücken legen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=wIlCvcmutXY",
+    "level": 6,
+    "parents": [
+      9,
+      12,
+      63
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=wIlCvcmutXY"
+    ]
+  },
+  {
+    "id": 18,
+    "level": 6,
+    "name": "AS",
+    "desc": "Beide Arme kreuzen hinter den Knien, Oberkörper vorgebeugt",
+    "goal": "3 im Wechsel mit Open",
+    "url": "https://www.youtube.com/watch?v=BMpAxwvD8wk",
+    "unit": "Wiederholungen",
+    "parents": [
+      7,
+      64
+    ],
+    "sources": []
+  },
+  {
+    "id": 19,
+    "level": 6,
+    "name": "CL",
+    "desc": "Ein Arm hinter den Knien, der andere hinter dem Rücken gekreuzt",
+    "goal": "3 auf jeder Seite",
+    "url": "https://www.youtube.com/watch?v=biZYMHYQ7pQ",
+    "unit": "Wiederholungen",
+    "parents": [
+      12,
+      18
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=biZYMHYQ7pQ"
+    ]
+  },
+  {
+    "id": 20,
+    "level": 6,
+    "name": "TS",
+    "desc": "Beide Arme hinter dem Rücken gekreuzt",
+    "goal": "3 im Wechsel mit Open",
+    "url": "https://www.youtube.com/watch?v=fvdnVke5JQs",
+    "unit": "Wiederholungen",
+    "parents": [
+      12
+    ],
+    "sources": []
+  },
+  {
+    "id": 89,
+    "name": "EB Toad",
+    "desc": "Eine Hand hinter dem Rücken lassen und die andere unter das Bein führen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=_ZYzDLBb0to&t=38s",
+    "level": 6,
+    "parents": [
+      12,
+      13
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=_ZYzDLBb0to&t=38s"
+    ]
+  },
+  {
+    "id": 90,
+    "name": "Inverse T-Toad",
+    "desc": "Das Bein seitlich anheben und die umgekehrte T-Toad-Schlaufe bilden",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=qY_AuJOnYGY",
+    "level": 6,
+    "parents": [
+      72,
+      18
+    ],
+    "sources": []
+  },
+  {
+    "id": 91,
+    "name": "EB Toad Wrap",
+    "desc": "Die EB-Toad-Position in eine Wicklung und zurück führen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=ViYLcKl9CAo",
+    "level": 6,
+    "parents": [
+      89,
+      81
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=ViYLcKl9CAo"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "TS Wrap",
+    "desc": "Die Wicklung aus der hinter dem Rücken gekreuzten Position lösen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=997s",
+    "level": 6,
+    "parents": [
+      20,
+      78
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=k5PupFMHD-Y&t=997s"
+    ]
+  },
+  {
+    "id": 93,
+    "name": "AS Switch Cross",
+    "desc": "Die Armreihenfolge hinter den Knien zwischen zwei AS-Sprüngen wechseln",
+    "goal": "3 Wechsel",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=y52bq-TmdjI",
+    "level": 6,
+    "parents": [
+      18,
+      50
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=y52bq-TmdjI"
+    ]
+  },
+  {
+    "id": 94,
+    "name": "Frog",
+    "desc": "Aus dem Sprung auf beide Hände stützen und zurück auf die Füße springen",
+    "goal": "3 saubere Ausgänge",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=8hDFUSDy1tA",
+    "level": 6,
+    "parents": [
+      16
+    ],
+    "sources": []
+  },
+  {
+    "id": 25,
+    "level": 6,
+    "name": "Go-Go bzw. Crazy Cross",
+    "desc": "Schnell zwischen AS-Positionen wechseln, ohne zu öffnen",
+    "goal": "4 Wechsel am Stück",
+    "url": "https://www.youtube.com/watch?v=IJkVqzJUDTU",
+    "unit": "Wiederholungen",
+    "parents": [
+      93
+    ],
+    "sources": []
+  },
+  {
+    "id": 17,
+    "level": 7,
+    "name": "Double Under Cross",
+    "desc": "Double Under, bei dem das Seil einmal offen und einmal gekreuzt durchgeht",
+    "goal": "5 am Stück",
+    "url": "https://www.youtube.com/watch?v=zU2yDbU91b8",
+    "unit": "Wiederholungen",
+    "parents": [
+      11,
+      7
+    ],
+    "sources": []
+  },
+  {
+    "id": 95,
+    "name": "Double Under · Cross–Open",
+    "desc": "Erst gekreuzt, dann offen im selben Sprung durch das Seil springen",
+    "goal": "5 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=S2kEihJDlaA",
+    "level": 7,
+    "parents": [
+      17
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=S2kEihJDlaA"
+    ]
+  },
+  {
+    "id": 96,
+    "name": "Double Under · Cross–Cross",
+    "desc": "Bei beiden Durchschlägen die Arme gekreuzt halten",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=S2kEihJDlaA",
+    "level": 7,
+    "parents": [
+      95
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=S2kEihJDlaA"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "Double Under · Cross–Switch",
+    "desc": "Zwischen den beiden Crosses die Armreihenfolge tauschen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=91s",
+    "demo": true,
+    "level": 7,
+    "parents": [
+      96,
+      50
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=91s"
+    ]
+  },
+  {
+    "id": 98,
+    "name": "Backwards Double Under",
+    "desc": "Zwei rückwärts gerichtete Durchschläge in einem Sprung",
+    "goal": "5 am Stück",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Ba3kZKctjXk",
+    "level": 7,
+    "parents": [
+      9,
+      11
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Ba3kZKctjXk"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "Single Leg Double Under",
+    "desc": "Zwei Durchschläge auf demselben Bein abspringen und landen",
+    "goal": "3 je Bein",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=2seT4vO-BJs",
+    "demo": true,
+    "level": 7,
+    "parents": [
+      30,
+      11
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=2seT4vO-BJs"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "EB Double Under",
+    "desc": "In einem Doppelsprung einen Durchschlag in EB-Position ausführen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=k2maJN8K9Uo",
+    "level": 7,
+    "parents": [
+      11,
+      12
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=k2maJN8K9Uo"
+    ]
+  },
+  {
+    "id": 101,
+    "name": "Double Under · Side–EB",
+    "desc": "Mit Seitenschwung abspringen und durch die EB-Schlaufe springen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=99s",
+    "demo": true,
+    "level": 7,
+    "parents": [
+      67,
+      69
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=99s"
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Double Under · Side–Crougar",
+    "desc": "Vom Seitenschwung noch in der Luft in den Crougar wechseln",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=107s",
+    "demo": true,
+    "level": 7,
+    "parents": [
+      68,
+      14
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=107s"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "Double Under · Side–Toad",
+    "desc": "Seitlich anschwingen und im selben Sprung den Toad ausführen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Kcdp43L97Pw",
+    "level": 7,
+    "parents": [
+      68,
+      13
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Kcdp43L97Pw",
+      "https://thejumpropecoach.squarespace.com/faq/how-to-learn-the-tj"
+    ]
+  },
+  {
+    "id": 104,
+    "name": "Double Under · Side–Inverse Toad",
+    "desc": "Den Seitenschwung mit einem Inverse Toad abschließen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=122s",
+    "demo": true,
+    "level": 7,
+    "parents": [
+      68,
+      72
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=122s"
+    ]
+  },
+  {
+    "id": 105,
+    "name": "Double Under · Side–Elephant",
+    "desc": "Aus dem Seitenschwung unter dem Bein zum Elephant kreuzen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=131s",
+    "demo": true,
+    "level": 7,
+    "parents": [
+      68,
+      73
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=131s"
+    ]
+  },
+  {
+    "id": 106,
+    "name": "Double Under · Crougar–Open",
+    "desc": "Nach dem Crougar in der Luft öffnen und erneut durchspringen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=154s",
+    "demo": true,
+    "level": 7,
+    "parents": [
+      95,
+      14
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=154s"
+    ]
+  },
+  {
+    "id": 107,
+    "name": "Double Under · Toad–Open",
+    "desc": "Aus dem Toad im selben Sprung wieder öffnen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=162s",
+    "demo": true,
+    "level": 7,
+    "parents": [
+      95,
+      13
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=162s"
+    ]
+  },
+  {
+    "id": 108,
+    "name": "Double Under · Inverse Toad–Open",
+    "desc": "Aus dem umgekehrten Toad den zweiten Durchschlag offen springen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=170s",
+    "demo": true,
+    "level": 7,
+    "parents": [
+      95,
+      72
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=170s"
+    ]
+  },
+  {
+    "id": 109,
+    "name": "Double Under · Elephant–Open",
+    "desc": "Unter dem Bein kreuzen und für die zweite Drehung öffnen",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=178s",
+    "demo": true,
+    "level": 7,
+    "parents": [
+      95,
+      73
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=178s"
+    ]
+  },
+  {
+    "id": 110,
+    "name": "Double Under · Open–CL",
+    "desc": "Nach dem offenen Durchschlag in der Luft die CL-Position bilden",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=193s",
+    "demo": true,
+    "level": 8,
+    "parents": [
+      17,
+      19
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=193s"
+    ]
+  },
+  {
+    "id": 111,
+    "name": "Double Under · Open–TS",
+    "desc": "Für den zweiten Durchschlag hinter dem Rücken kreuzen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=201s",
+    "demo": true,
+    "level": 8,
+    "parents": [
+      17,
+      20
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=201s"
+    ]
+  },
+  {
+    "id": 112,
+    "name": "Double Under · Full Turn",
+    "desc": "Die beiden Drehungen mit einem ganzen Körperturn verbinden",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=209s",
+    "demo": true,
+    "level": 8,
+    "parents": [
+      11,
+      53
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=209s"
+    ]
+  },
+  {
+    "id": 113,
+    "name": "Double Under · Side–EB Toad",
+    "desc": "Vom Seitenschwung direkt in die EB-Toad-Position springen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=139s",
+    "demo": true,
+    "level": 8,
+    "parents": [
+      103,
+      89
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=139s"
+    ]
+  },
+  {
+    "id": 114,
+    "name": "Double Under · Side–EB Inverse Toad",
+    "desc": "Den Seitenschwung mit EB und umgekehrtem Toad abschließen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=146s",
+    "demo": true,
+    "level": 8,
+    "parents": [
+      104,
+      89
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Wc6BgFYCifY&t=146s"
+    ]
+  },
+  {
+    "id": 115,
+    "name": "Double Under · Switch Cross Toad",
+    "desc": "Den Armwechsel im Doppelsprung mit dem Toad verbinden",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=CDiyHGmARZ0",
+    "level": 8,
+    "parents": [
+      97,
+      13
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=CDiyHGmARZ0"
+    ]
+  },
+  {
+    "id": 23,
+    "level": 8,
+    "name": "AS Double Under",
+    "desc": "Ein offener Durchschlag und ein AS im selben Sprung. EB und Toad sind eigene Übungen.",
+    "goal": "AS-DU 3-mal sauber",
+    "url": "https://www.youtube.com/watch?v=SHYiAzdCivI",
+    "unit": "Wiederholungen",
+    "parents": [
+      17,
+      18
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=SHYiAzdCivI"
+    ]
+  },
+  {
+    "id": 26,
+    "level": 8,
+    "name": "Lasso Release",
+    "desc": "Seil über dem Kopf kreisen lassen, loslassen und in der Luft fangen",
+    "goal": "3 sauber gefangen",
+    "url": "https://www.youtube.com/watch?v=5JTfWfVaPec",
+    "unit": "Wiederholungen",
+    "parents": [
+      76
+    ],
+    "sources": []
+  },
+  {
+    "id": 116,
+    "name": "Mic to Inverse Under Leg Arm Wrap",
+    "desc": "Den gefangenen Griff unter dem Bein in eine Armwicklung mitnehmen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=HuLazSDvTvw&t=89s",
+    "level": 8,
+    "parents": [
+      21,
+      83,
+      58
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=HuLazSDvTvw&t=89s"
+    ]
+  },
+  {
+    "id": 117,
+    "name": "Behind the Back EB Wrap Release",
+    "desc": "Hinter dem Rücken aus dem EB Wrap lösen und in Swing Cross wechseln",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=HuLazSDvTvw&t=183s",
+    "level": 8,
+    "parents": [
+      86,
+      77
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=HuLazSDvTvw&t=183s"
+    ]
+  },
+  {
+    "id": 118,
+    "name": "Behind the Back Release to Backwards Cross",
+    "desc": "Hinter dem Rücken loslassen und rückwärts gekreuzt weiterspringen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=HWFYsKvBxKY",
+    "level": 8,
+    "parents": [
+      76,
+      49
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=HWFYsKvBxKY"
+    ]
+  },
+  {
+    "id": 119,
+    "name": "Backward EB Swing Release 180",
+    "desc": "Aus dem rückwärtigen EB Swing lösen und während der halben Drehung fangen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=Anrh6n17how",
+    "demo": true,
+    "level": 8,
+    "parents": [
+      88,
+      85,
+      10
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=Anrh6n17how"
+    ]
+  },
+  {
+    "id": 120,
+    "name": "Backwards EB Inverse Toad",
+    "desc": "EB und umgekehrten Toad mit rückwärts laufendem Seil verbinden",
+    "goal": "3 je Seite",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=WSvnCR7GH7U",
+    "level": 8,
+    "parents": [
+      88,
+      72
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=WSvnCR7GH7U"
+    ]
+  },
+  {
+    "id": 121,
+    "name": "Backward Awesome Mamba",
+    "desc": "Rückwärts-Release und den Beinwechsel der Awesome Annie verbinden",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=hLtwzXTDNXQ&t=244s",
+    "level": 8,
+    "parents": [
+      74,
+      85,
+      9
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=hLtwzXTDNXQ&t=244s"
+    ]
+  },
+  {
+    "id": 22,
+    "level": 9,
+    "name": "Triple Under",
+    "desc": "Ein Sprung, drei Seildrehungen",
+    "goal": "3 am Stück",
+    "url": "https://www.youtube.com/watch?v=P52bMIWTcWo",
+    "unit": "Wiederholungen",
+    "requires": {
+      "id": 11,
+      "record": 20
+    },
+    "parents": [
+      11
+    ],
+    "sources": []
+  },
+  {
+    "id": 122,
+    "name": "Swing Triple Under",
+    "desc": "Eine seitliche und zwei offene Drehungen in einem Sprung verbinden",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=ybmTgQIz5MM",
+    "requires": {
+      "id": 11,
+      "record": 20
+    },
+    "level": 9,
+    "parents": [
+      22,
+      67
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=ybmTgQIz5MM"
+    ]
+  },
+  {
+    "id": 123,
+    "name": "Triple Under · Side–Side–Open",
+    "desc": "Zwei seitliche Schwünge und einen offenen Durchschlag in der Luft verbinden",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=npzKpbJbx4E",
+    "requires": {
+      "id": 11,
+      "record": 20
+    },
+    "level": 9,
+    "parents": [
+      6,
+      67
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=npzKpbJbx4E"
+    ]
+  },
+  {
+    "id": 124,
+    "name": "Triple Under · EB",
+    "desc": "Bei einer der drei Drehungen die EB-Position einnehmen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=hcHsZjR0DSg",
+    "demo": true,
+    "requires": {
+      "id": 11,
+      "record": 20
+    },
+    "level": 9,
+    "parents": [
+      22,
+      100
+    ],
+    "sources": [
+      "https://rules.ijru.sport/judging-manual/freestyle/single-rope/difficulty/"
+    ]
+  },
+  {
+    "id": 24,
+    "level": 9,
+    "name": "TJ",
+    "desc": "Triple Under mit Toad in der Mitte",
+    "goal": "3 sauber mit Ausgang",
+    "url": "https://www.youtube.com/watch?v=3TAjwBymwB4",
+    "unit": "Wiederholungen",
+    "requires": {
+      "id": 11,
+      "record": 20
+    },
+    "parents": [
+      122,
+      103,
+      107
+    ],
+    "sources": [
+      "https://thejumpropecoach.squarespace.com/faq/how-to-learn-the-tj"
+    ]
+  },
+  {
+    "id": 125,
+    "name": "Inverse TJ",
+    "desc": "Im Dreifachsprung den normalen Toad durch den Inverse Toad ersetzen",
+    "goal": "3 Folgen",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=8ZwUs6qwadc",
+    "requires": {
+      "id": 11,
+      "record": 20
+    },
+    "level": 9,
+    "parents": [
+      24,
+      104,
+      108
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=8ZwUs6qwadc",
+      "https://rules.ijru.sport/judging-manual/freestyle/single-rope/difficulty/"
+    ]
+  },
+  {
+    "id": 126,
+    "name": "Quadruple Under",
+    "desc": "Vier offene Durchschläge zwischen Absprung und Landung",
+    "goal": "1 sauberer Sprung",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=SCNhCLVu9rY",
+    "requires": {
+      "id": 11,
+      "record": 20
+    },
+    "level": 9,
+    "parents": [
+      22
+    ],
+    "sources": []
+  },
+  {
+    "id": 127,
+    "name": "Hummingbird",
+    "desc": "Mehrfachschwung mit eingeschränktem Seitenschwung und Wicklung verbinden",
+    "goal": "1 sauberer Ausgang",
+    "unit": "Wiederholungen",
+    "url": "https://www.youtube.com/watch?v=8zeEJ_yY9DY",
+    "requires": {
+      "id": 11,
+      "record": 20
+    },
+    "level": 9,
+    "parents": [
+      126,
+      77,
+      123
+    ],
+    "sources": [
+      "https://rules.ijru.sport/judging-manual/freestyle/single-rope/difficulty/"
+    ]
+  }
+]

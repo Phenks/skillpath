@@ -1,0 +1,202 @@
+:host {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+.mapbar,
+.modes,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mapbar {
+  justify-content: space-between;
+  margin: 14px 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mapbar button {
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.modes {
+  background: #f2effc;
+  padding: 4px;
+  border-radius: 11px;
+}
+.modes button[aria-pressed="true"] {
+  background: white;
+  color: var(--v);
+  box-shadow: 0 1px 5px #20204418;
+}
+.viewport {
+  display: flex;
+  height: clamp(365px, 60dvh, 790px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(#dbd9ed 1px, transparent 1px) 0 0 / 16px 16px,
+    #f9f9fe;
+  scrollbar-width: thin;
+  user-select: none;
+  overscroll-behavior-x: contain;
+}
+.viewport.pannable {
+  cursor: grab;
+}
+.viewport.dragging,
+.viewport.dragging .node {
+  cursor: grabbing;
+}
+.legend,
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: #55576e;
+  margin-bottom: 12px;
+}
+.legend i {
+  font-size: 13px;
+}
+.selectedKey,
+.successorKey {
+  width: 14px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--v);
+}
+.successorKey {
+  border: 1.5px dashed var(--v);
+  background: #f0ecff;
+}
+.legend .pi-check-circle {
+  color: #047358;
+}
+.panHint {
+  margin-left: auto;
+}
+.frame {
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+.canvas {
+  position: absolute;
+  transform-origin: top left;
+}
+.node {
+  position: absolute;
+  display: flex;
+  align-items: start;
+  gap: 4px;
+  justify-content: center;
+  flex-direction: column;
+  text-align: left;
+  background: white;
+  border-radius: 12px;
+  border: 1.5px solid #c8c8dd;
+  padding: 5px 9px;
+  font-size: 14px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 6px #30205809;
+}
+.node span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #686980;
+}
+.node i {
+  font-size: 10px;
+  margin-left: 7px;
+}
+.node.successor {
+  background: #f5f2ff;
+  border: 1.5px dashed var(--v);
+  color: #502ebc;
+}
+.node.successor span {
+  color: #502ebc;
+}
+.learned,
+.pill.learned {
+  background: #ebfaf5;
+  border-color: #27b587;
+  color: #085944;
+}
+.learned span {
+  color: #047358;
+}
+.node[aria-pressed="true"] {
+  background: var(--v);
+  border-color: var(--v);
+  color: white;
+  box-shadow: 0 0 0 4px #764df328;
+}
+.node[aria-pressed="true"] span {
+  color: white;
+}
+.node:hover {
+  border-color: var(--v);
+}
+.node:focus-visible,
+.viewport:focus-visible {
+  outline: 3px solid #5128c8;
+  outline-offset: 3px;
+}
+.neighbors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin: 17px 0;
+}
+.pill {
+  margin: 6px 6px 0 0;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+a {
+  margin-left: 10px;
+}
+p {
+  font-size: 14px;
+}
+@container (max-width: 500px) {
+  .mapbar {
+    gap: 6px;
+  }
+  .modes,
+  .controls {
+    flex: 1 0 100%;
+  }
+  .mapbar button {
+    flex: 1;
+    justify-content: center;
+    min-height: 38px;
+  }
+  .legend {
+    gap: 8px 12px;
+    font-size: 12px;
+  }
+  .panHint {
+    flex: 1 0 100%;
+  }
+  .viewport {
+    height: clamp(275px, 47dvh, 440px);
+  }
+  .pill {
+    min-height: 40px;
+    text-align: left;
+  }
+}

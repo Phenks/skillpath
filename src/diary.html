@@ -1,0 +1,110 @@
+<h1>Tagebuch</h1>
+<div class="metrics">
+  <div>
+    <i class="pi pi-calendar"></i><b>{{ sessions() }}</b> Trainings
+  </div>
+  <div>
+    <i class="pi pi-clock"></i><b>{{ time() }}</b> Trainingszeit
+  </div>
+  <div>
+    <i class="pi pi-book"></i><b>{{ log().length }}</b> Einträge
+  </div>
+  <div>
+    <i class="pi pi-trophy"></i><b>{{ bests().length }}</b> Bestleistungen
+  </div>
+</div>
+<div class="columns">
+  <section aria-label="Verlauf">
+    <div class="tools">
+      <input
+        pInputText
+        type="search"
+        aria-label="Tagebuch durchsuchen"
+        placeholder="Skill, Notiz oder Datum suchen"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+      />
+      <select
+        aria-label="Einträge filtern"
+        [value]="filter()"
+        (change)="filter.set($any($event.target).value)"
+      >
+        @for (f of filters; track f) {
+          <option>{{ f }}</option>
+        }
+      </select>
+    </div>
+    @for (g of groups(); track g) {
+      <article class="card">
+        <div class="caption">
+          <i
+            class="pi"
+            [class.pi-stopwatch]="g.session"
+            [class.pi-pencil]="!g.session"
+          ></i>
+          {{ g.session ? "Training" : "Eintrag" }} · {{ g.date }}
+          @if (g.session) {
+            <span
+              >{{ g.items.length }}
+              {{ g.items.length === 1 ? "Block" : "Blöcke" }} ·
+              {{ duration(g.seconds) }}</span
+            >
+          }
+        </div>
+        @for (e of g.items; track e) {
+          <div class="item">
+            @if (byName().get(e.name); as skill) {
+              <button (click)="selectSkill.emit(skill.id)">
+                {{ e.name }} <i class="pi pi-angle-right"></i>
+              </button>
+            } @else {
+              <b>{{ e.name }}</b>
+            }
+            @if (e.session) {
+              <small>{{ duration(e.seconds) }}</small>
+            }
+            <div class="note">{{ e.text }}</div>
+          </div>
+        }
+      </article>
+    } @empty {
+      <div class="card pad">
+        @if (log().length) {
+          <h3>Keine passenden Einträge</h3>
+          <button (click)="filter.set('Alle'); query.set('')">
+            Filter zurücksetzen
+          </button>
+        } @else {
+          <h3>Dein erster Eintrag</h3>
+          <p>
+            Speichere eine Notiz zu einem Skill oder gib nach einem
+            Trainingsblock Feedback. Hier findest du beides wieder.
+          </p>
+        }
+      </div>
+    }
+  </section>
+  <section class="card pad best">
+    <h3><i class="pi pi-trophy"></i> Persönliche Bestleistungen</h3>
+    @for (skill of bests(); track skill.id) {
+      <button (click)="selectSkill.emit(skill.id)">
+        {{ skill.name }}
+        <span
+          >{{ records()[skill.id] }}
+          {{
+            skill.unit === "Sekunden"
+              ? "Sek."
+              : skill.unit === "Wiederholungen"
+                ? "Wdh."
+                : skill.unit
+          }}</span
+        >
+      </button>
+    } @empty {
+      <p>
+        Sobald du einen Skill gelernt hast, kannst du deinen ersten Rekord
+        eintragen.
+      </p>
+    }
+  </section>
+</div>

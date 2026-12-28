@@ -1,0 +1,761 @@
+@if (phase) {
+  <header>
+    <div class="bar sessionbar">
+      <b class="brand"><i class="pi pi-bolt"></i> Skillpath</b>
+      @if (phase !== "complete") {
+        <div class="sessionActions">
+          <button (click)="park()">
+            <i class="pi pi-bookmark"></i>Später weiter</button
+          ><button class="pill" aria-label="Training beenden" (click)="stop()">
+            <i class="pi pi-times"></i>
+          </button>
+        </div>
+      }
+    </div>
+  </header>
+  <main class="session">
+    @if (phase === "complete") {
+      <section class="card pad end">
+        <i class="pi pi-check-circle"></i>
+        <h1>Training abgeschlossen</h1>
+        <p>
+          {{ summary.length }} Blöcke · {{ clock(practiced) }} Trainingszeit
+          @if (skipped) {
+            · {{ skipped }} übersprungen
+          }
+        </p>
+        <div class="recap">
+          @for (name of sessionSkills; track name) {
+            <span><i class="pi pi-check"></i>{{ name }}</span>
+          }
+        </div>
+        <button pButton (click)="phase = ''; page = 2">Zum Tagebuch</button>
+      </section>
+    } @else {
+      <div class="sessionTop">
+        <strong
+          >BLOCK {{ index + 1 }} VON {{ blocks.length }} ·
+          {{ blocks[index].label }}</strong
+        >
+        <b>Noch {{ clock(remainingTotal) }}</b>
+      </div>
+      <div class="steps">
+        @for (block of blocks; track block; let i = $index) {
+          <span [class.filled]="i <= index"></span>
+        }
+      </div>
+      <div class="workout">
+        <section>
+          <h1>{{ selected.name }}</h1>
+          <p>{{ selected.desc }}</p>
+          <b>Ziel · {{ selected.goal }}</b>
+          @if (phase === "practice") {
+            <div class="timer" [class.lastSeconds]="remaining <= 5">
+              {{ clock(remaining) }}
+            </div>
+            <p-progressbar
+              [value]="100 * (1 - remaining / blocks[index].time)"
+              [showValue]="false"
+              [style]="{ height: '8px', marginBottom: '20px' }"
+            />
+            <button pButton (click)="interval ? pause() : resume()">
+              <i class="pi pi-{{ interval ? 'pause' : 'play' }}"></i
+              >{{ interval ? "Pause" : "Weiter" }}
+            </button>
+            <button class="pill" (click)="finish()">Block abschließen</button>
+            <div>
+              <button class="skip" (click)="skip()">
+                Ohne Wertung überspringen <i class="pi pi-step-forward"></i>
+              </button>
+            </div>
+          } @else {
+            <p>{{ clock(elapsed) }} geübt · Nimm dir Zeit für eine Pause.</p>
+          }
+          @if (index + 1 < blocks.length) {
+            <div class="upcoming">
+              <small>Als Nächstes</small>
+              <h3>
+                {{ blocks[index + 1].s.name }} ·
+                {{ clock(blocks[index + 1].time) }}
+              </h3>
+            </div>
+          }
+        </section>
+        <section class="card pad">
+          @if (phase === "practice") {
+            @if (safeVideo) {
+              <iframe
+                [src]="safeVideo"
+                title="Tutorial"
+                allowfullscreen
+              ></iframe>
+            } @else {
+              <h2>{{ blocks[index].label }}</h2>
+              <p>
+                Beginne in lockerem Tempo. Halte die Hände tief und drehe das
+                Seil aus den Handgelenken.
+              </p>
+            }
+            @if (selected.url) {
+              <a [href]="selected.url" target="_blank" rel="noopener"
+                >{{ selected.demo ? "Demo" : "Tutorial" }} öffnen ↗</a
+              >
+            }
+          } @else {
+            <h2>Feedback</h2>
+            <ng-container *ngTemplateOutlet="entry"></ng-container>
+          }
+        </section>
+      </div>
+    }
+  </main>
+} @else {
+  <header>
+    <div class="bar">
+      <b class="brand"
+        ><svg width="36" height="36" viewBox="0 0 36 36">
+          <rect width="36" height="36" rx="11" fill="#7047ef" />
+          <path
+            d="M7 25l7-12 4 7 6-10 5 9"
+            fill="none"
+            stroke="white"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          /></svg
+        >Skillpath</b
+      >
+      <nav>
+        @for (n of nav; track n; let i = $index) {
+          <button [class.active]="!dance && page === i" (click)="navigate(i)">
+            <i class="pi pi-{{ icons[i] }}"></i>{{ n }}
+          </button>
+        }
+      </nav>
+      <select
+        class="switch"
+        aria-label="Bereich"
+        [ngModel]="dance"
+        (ngModelChange)="dance = $event; page = 0; prepare(next); search()"
+      >
+        <option [ngValue]="false">Seilspringen</option>
+        <option [ngValue]="true">Tanzen</option>
+      </select>
+      <button class="avatar" aria-label="Konto" (click)="account()">
+        {{ profile?.name?.charAt(0) || "P" }}
+      </button>
+    </div>
+  </header>
+  <main>
+    @if (recovery && !dance && page !== 3) {
+      <section class="recovery card">
+        <div>
+          <strong>PAUSIERT · AUF DIESEM GERÄT</strong>
+          <h3>
+            Block {{ recovery.index + 1 }} von {{ recovery.blocks.length }} ·
+            {{ clock(recovery.remaining) }}
+          </h3>
+        </div>
+        <button pButton (click)="continueTraining()">
+          <i class="pi pi-play"></i>Training fortsetzen
+        </button>
+      </section>
+    }
+    @if (page === 3) {
+      <h1>Mein Konto</h1>
+      <section class="card pad">
+        @if (profile) {
+          <h3>{{ profile.name }}</h3>
+          <p>{{ profile.email }}</p>
+          <p>{{ status }}</p>
+          @if (drive) {
+            <button class="pill" (click)="disconnect()">Drive trennen</button>
+          } @else {
+            <button pButton [disabled]="busy" (click)="login()">
+              Mit Google Drive synchronisieren
+            </button>
+          }
+          <button class="pill" [disabled]="busy" (click)="signOut()">
+            Abmelden
+          </button>
+        } @else {
+          <h3>Gastprofil</h3>
+          <p>{{ status }}</p>
+          <button
+            class="pill"
+            [disabled]="busy || !googleReady"
+            (click)="signIn()"
+          >
+            <i class="pi pi-google"></i> Mit Google anmelden
+          </button>
+          <p>
+            Dein Fortschritt bleibt pro Konto in diesem Browser gespeichert. Für
+            weitere Geräte kannst du nach der Anmeldung Google Drive verbinden.
+          </p>
+        }
+        @if (!busy) {
+          <app-backup
+            [connected]="!!drive"
+            [data]="data"
+            (restore)="restoreData($event)"
+          />
+        }
+        @if (drive) {
+          <p>Trenne Google Drive vor einer lokalen Wiederherstellung.</p>
+        }
+      </section>
+    } @else if (dance) {
+      <h1>Tanzen</h1>
+      <div class="danceLayout">
+        <div class="card pad">
+          @for (d of data.dances; track d) {
+            <button
+              class="pill"
+              [class.chosen]="style === d"
+              (click)="style = d; danceNote = ''"
+            >
+              {{ d }}
+            </button>
+          }
+          <p>
+            <input placeholder="Neuer Tanz" [(ngModel)]="newStyle" /><button
+              class="pill"
+              [disabled]="
+                !newStyle.trim() || data.dances.includes(newStyle.trim())
+              "
+              (click)="
+                style = newStyle.trim();
+                data.dances.push(style);
+                newStyle = '';
+                danceNote = '';
+                save()
+              "
+            >
+              Hinzufügen
+            </button>
+          </p>
+        </div>
+        <div class="card pad">
+          <h2>{{ style }}</h2>
+          <textarea
+            [(ngModel)]="danceNote"
+            placeholder="Welche Schritte hast du gelernt?"
+          ></textarea>
+          <button
+            pButton
+            [disabled]="!danceNote.trim()"
+            (click)="log(style, danceNote); danceNote = ''; save()"
+          >
+            Eintrag speichern
+          </button>
+          @for (e of data.log; track e) {
+            @if (e.name === style && !e.session) {
+              <p>{{ e.date }} · {{ e.text }}</p>
+            }
+          }
+        </div>
+      </div>
+    } @else if (page === 0) {
+      <section class="hero compact">
+        <div class="pathTitle">
+          <strong><i class="pi pi-map"></i> DEIN LERNPFAD</strong>
+          <h1>Seilspringen</h1>
+          <p>{{ groups.length }} Stufen · {{ skills.length }} Skills</p>
+        </div>
+        <div class="pathProgress">
+          <div>
+            <b>{{ learned.length }} von {{ skills.length }} gelernt</b
+            ><button
+              class="dueLink"
+              [disabled]="!due.length"
+              (click)="showDue()"
+            >
+              {{ due.length }} fällig
+            </button>
+          </div>
+          <p-progressbar
+            [value]="(100 * learned.length) / skills.length"
+            [showValue]="false"
+            [style]="{ height: '7px' }"
+          />
+        </div>
+        <button pButton (click)="plan()">
+          <i class="pi pi-play-circle"></i> Training planen
+        </button>
+      </section>
+      <div class="road">
+        <section class="rail" id="skills">
+          <div class="heading">
+            <h2>Skill-Roadmap</h2>
+            <select
+              aria-label="Skills filtern"
+              (ngModelChange)="open = allLevels.slice()"
+              [(ngModel)]="filter"
+            >
+              <option>Alle Skills</option>
+              <option>Offen</option>
+              <option>Startklar</option>
+              <option>Gelernt</option>
+              <option>Fällig</option>
+            </select>
+          </div>
+          <input
+            pInputText
+            class="skillsearch"
+            type="search"
+            placeholder="Skill suchen …"
+            aria-label="Skill suchen"
+            [(ngModel)]="query"
+            (ngModelChange)="search()"
+          />
+          <div class="catalogList">
+            @if (!skills.some(matches)) {
+              <p>Keine passenden Skills gefunden.</p>
+              <button
+                class="pill"
+                (click)="filter = 'Alle Skills'; query = ''; search()"
+              >
+                Filter zurücksetzen
+              </button>
+            }
+            @for (g of groups; track g; let i = $index) {
+              @if (g.items.some(matches)) {
+                <article class="card stage">
+                  <button
+                    class="stagehead"
+                    [attr.aria-expanded]="open.includes(i)"
+                    (click)="
+                      open.includes(i)
+                        ? open.splice(open.indexOf(i), 1)
+                        : open.push(i)
+                    "
+                  >
+                    <b class="level">{{ i }}</b>
+                    <div>
+                      <strong>STUFE {{ i }}</strong>
+                      <h3>{{ g.title }}</h3>
+                    </div>
+                    <small>{{ count(g.items) }} / {{ g.items.length }}</small>
+                    <div class="meter">
+                      <div
+                        [style.width.%]="
+                          (100 * count(g.items)) / g.items.length
+                        "
+                      ></div>
+                    </div>
+                    <i
+                      class="pi pi-chevron-{{
+                        open.includes(i) ? 'up' : 'down'
+                      }}"
+                    ></i>
+                  </button>
+                  @if (open.includes(i)) {
+                    @for (s of g.items; track s.id) {
+                      @if (matches(s)) {
+                        <button
+                          class="skillLink"
+                          [class.current]="s === selected"
+                          [attr.aria-current]="s === selected"
+                          (click)="detail(s)"
+                        >
+                          <span class="dot" [class.done]="done(s)">
+                            @if (done(s)) {
+                              <i class="pi pi-check"></i>
+                            }
+                          </span>
+                          <span>{{ s.name }}</span>
+                          @if (isDue(s)) {
+                            <em>Fällig</em>
+                          }
+                          <i class="pi pi-angle-right"></i>
+                        </button>
+                      }
+                    }
+                  }
+                </article>
+              }
+            }
+          </div>
+        </section>
+        <section class="skillpanel card pad" id="detail">
+          <button class="back" (click)="backToList()">← Alle Skills</button>
+          <div class="skillHeader">
+            <div>
+              <strong
+                >STUFE {{ selected.level }} ·
+                {{ groups[selected.level].title }}</strong
+              >
+              <h2>{{ selected.name }}</h2>
+            </div>
+            <div class="actions">
+              <button
+                class="pill mapToggle"
+                [attr.aria-pressed]="mapMode"
+                (click)="mapMode = !mapMode"
+              >
+                <i
+                  class="pi"
+                  [class.pi-sitemap]="!mapMode"
+                  [class.pi-video]="mapMode"
+                ></i
+                >{{ mapMode ? "Skill ansehen" : "Lernkarte" }}
+              </button>
+              <ng-container *ngTemplateOutlet="finishButton"></ng-container>
+              @if (allowed(selected)) {
+                <button class="pill" (click)="plan(selected.id)">
+                  <i class="pi pi-play"></i>Training planen
+                </button>
+              }
+            </div>
+          </div>
+          @if (mapMode) {
+            <skill-map
+              [selected]="selected"
+              [learned]="data.done"
+              (choose)="selectNode($event)"
+            />
+          } @else {
+            <div class="skillBody">
+              <div class="lesson">
+                <p>{{ selected.desc }}</p>
+                <div class="goal">
+                  <i class="pi pi-bullseye"></i> {{ selected.goal }}
+                </div>
+                @if (done(selected)) {
+                  <p class="reviewline">
+                    <i class="pi pi-calendar"></i> {{ reviewLabel(selected) }} ·
+                    Fach {{ (data.reviews?.[selected.id]?.box ?? 0) + 1 }} / 5
+                  </p>
+                }
+                @if (!allowed(selected)) {
+                  <p>
+                    Voraussetzung für das Training ist ein Rekord von
+                    {{ selected.requires?.record }} {{ prerequisite?.unit }} bei
+                    {{ prerequisite?.name }}.
+                  </p>
+                }
+                @if (!phase) {
+                  @if (safeVideo) {
+                    <iframe
+                      [src]="safeVideo"
+                      title="Tutorial"
+                      allowfullscreen
+                    ></iframe>
+                  }
+                  @if (selected.url) {
+                    <p>
+                      <a [href]="selected.url" target="_blank" rel="noopener"
+                        >{{ selected.demo ? "Demo" : "Tutorial" }} öffnen ↗</a
+                      >
+                    </p>
+                  }
+                }
+              </div>
+              <div class="notebook">
+                <h3><i class="pi pi-pencil"></i> Trainingsnotizen</h3>
+                <ng-container *ngTemplateOutlet="entry"></ng-container>
+                @if (foundations.length) {
+                  <div class="related">
+                    <strong>EMPFOHLENE VORSTUFEN</strong>
+                    @for (s of foundations; track s.id) {
+                      <button (click)="selectNode(s)">
+                        <i
+                          class="pi"
+                          [class.pi-check-circle]="done(s)"
+                          [class.pi-circle]="!done(s)"
+                        ></i
+                        >{{ s.name }}<i class="pi pi-angle-right"></i>
+                      </button>
+                    }
+                  </div>
+                }
+                @if (suggestions.length) {
+                  <div class="related">
+                    <strong>STARTKLAR</strong>
+                    @for (s of suggestions; track s.id) {
+                      <button (click)="selectNode(s)">
+                        <i class="pi pi-bolt"></i>{{ s.name
+                        }}<i class="pi pi-angle-right"></i>
+                      </button>
+                    }
+                  </div>
+                }
+                @if (recentEntries.length) {
+                  <div class="recent">
+                    <h3><i class="pi pi-history"></i> Letzte Einträge</h3>
+                    @for (item of recentEntries; track item) {
+                      <div class="entry">
+                        <small>{{ item.date }}</small>{{ item.text }}
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </section>
+      </div>
+    } @else if (page === 1) {
+      <h1>Training planen</h1>
+      <div class="goalChooser" role="group" aria-label="Trainingsziel">
+        @for (g of goals; track g.id) {
+          <button
+            [attr.aria-pressed]="goal === g.id"
+            (click)="chooseGoal(g.id)"
+          >
+            <i class="pi {{ g.icon }}"></i
+            ><span
+              ><b>{{ g.title }}</b
+              ><small>{{ g.text }}</small></span
+            ><i
+              class="pi"
+              [class.pi-check-circle]="goal === g.id"
+              [class.pi-circle]="goal !== g.id"
+            ></i>
+          </button>
+        }
+      </div>
+      <div class="grid">
+        <section class="card pad">
+          <h2>Dein Ablauf</h2>
+          @if (valid && blocks.length) {
+            <div class="timeMix" aria-hidden="true">
+              @for (segment of mix; track segment.name) {
+                <span
+                  [style.background]="segment.color"
+                  [style.flex]="segment.time"
+                ></span>
+              }
+            </div>
+            <div class="mixLabels">
+              @for (segment of mix; track segment.name) {
+                <span
+                  ><i [style.background]="segment.color"></i>{{ segment.name }}
+                  <b>{{ clock(segment.time) }}</b></span
+                >
+              }
+            </div>
+            @if (goal === "learn" && newMoves.length) {
+              <p class="targetList">
+                <b>Neu im Plan</b> {{ newMoves.join(" · ") }}
+              </p>
+            }
+            @if (goal === "review" && !learned.length) {
+              <p class="targetList">
+                Noch keine Skills gelernt. Starte mit diesem Grundlagenplan.
+              </p>
+            }
+            @if (goal === "learn" && !newMoves.length) {
+              <p class="targetList">
+                Keine neuen Skills verfügbar. Heute festigst du deine gelernten
+                Skills.
+              </p>
+            }
+            @if (goal === "review" && learned.length === 1) {
+              <p class="targetList">
+                Du hast bisher einen Skill gelernt. Für mehr Abwechslung wähle
+                „Neues lernen“.
+              </p>
+            }
+          }
+          <p>
+            {{ due.length }} Wiederholungen fällig · {{ plannedReviews }} im
+            Plan
+          </p>
+          <details>
+            <summary>Wie werden Skills wiederholt?</summary>
+            <p>
+              Die fünf Fächer stehen für 1, 3, 7, 14 und 30 Tage. „Sehr gut“ bei
+              einer fälligen Übung führt ins nächste Fach. „Okay“ behält das
+              Fach bei. „Schwierig“ bringt die Übung morgen zurück. Ältere
+              Fälligkeiten kommen zuerst. Übrige Skills bleiben für das nächste
+              Training vorgemerkt.
+            </p>
+          </details>
+          <p>
+            Nimm dir nach jedem Block Zeit für eine Pause und dein Feedback.
+            Diese Zeit zählt extra.
+          </p>
+          <div class="planBlocks">
+            @for (b of blocks; track b; let i = $index) {
+              <div class="stat">
+                <span class="stepNo">{{ i + 1 }}</span>
+                <div>
+                  {{ b.s.name }}<small>{{ b.label }}</small>
+                </div>
+                <b>{{ clock(b.time) }}</b>
+              </div>
+            }
+          </div>
+        </section>
+        <aside class="card pad settings">
+          <h2>Dein Training</h2>
+          <label
+            >Dauer in Minuten<input
+              type="number"
+              min="3"
+              max="90"
+              [(ngModel)]="duration"
+              (ngModelChange)="build()"
+          /></label>
+          @if (!valid) {
+            <p>Bitte 3 bis 90 ganze Minuten wählen.</p>
+          }
+          <div class="presets">
+            @for (n of [5, 10, 15, 20, 30]; track n) {
+              <button
+                class="pill"
+                [class.chosen]="duration === n"
+                (click)="duration = n; build()"
+              >
+                {{ n }} min
+              </button>
+            }
+          </div>
+          @if (goal !== "basic" && options.length) {
+            <label for="focus">Fokus <small>Optional</small></label>
+            <p-select
+              inputId="focus"
+              [showClear]="true"
+              placeholder="Automatisch auswählen"
+              [options]="options"
+              [(ngModel)]="focus"
+              [filter]="true"
+              filterBy="name"
+              filterPlaceholder="Skill suchen"
+              [fluid]="true"
+              optionLabel="name"
+              optionValue="id"
+              optionDisabled="disabled"
+              (onChange)="build()"
+              appendTo="body"
+              emptyFilterMessage="Keine Treffer"
+            />
+            @if (missing.length) {
+              <p>Vorher hilfreich</p>
+              @for (s of missing; track s.id) {
+                <button
+                  class="pill"
+                  (click)="chooseGoal('learn', s.id)"
+                  [disabled]="!allowed(s)"
+                >
+                  {{ s.name }}
+                </button>
+              }
+            }
+          }
+          <p class="planTotal">
+            {{ blocks.length }} Blöcke · {{ valid ? duration : 0 }} Min. reine
+            Trainingszeit
+          </p>
+          <button pButton [disabled]="!blocks.length" (click)="start()">
+            Training starten
+          </button>
+        </aside>
+      </div>
+    } @else {
+      <app-diary
+        [log]="data.log"
+        [records]="data.records"
+        [skills]="skills"
+        (selectSkill)="openSkill($event)"
+      />
+    }
+  </main>
+}
+<ng-template #entry>
+  @if (phase === "feedback") {
+    <p>Wie lief es?</p>
+    @for (f of ["Schwierig", "Okay", "Sehr gut"]; track f) {
+      <button
+        class="pill"
+        [class.chosen]="feeling === f"
+        (click)="feeling = f; checkpoint()"
+        [attr.aria-pressed]="feeling === f"
+      >
+        {{ f }}
+      </button>
+    }
+  }
+  @if (phase) {
+    <ng-container *ngTemplateOutlet="finishButton"></ng-container>
+    @if (learnedNow) {
+      <small class="preview" aria-live="polite">{{
+        nextReviewDays === 1
+          ? "Morgen wiederholen"
+          : "In " + nextReviewDays + " Tagen wiederholen"
+      }}</small>
+    }
+  }
+  @if (learnedNow) {
+    <label
+      >Neuer Rekord in {{ unit }} (bisher
+      {{ data.records[selected.id] || 0 }})<input
+        type="number"
+        [(ngModel)]="record"
+        (ngModelChange)="saved = false; checkpoint()"
+        [min]="(data.records[selected.id] || 0) + 1"
+    /></label>
+  }
+  <p-fluid>
+    <textarea
+      pTextarea
+      rows="4"
+      aria-label="Trainingsnotiz"
+      [(ngModel)]="note"
+      (ngModelChange)="editNote($event)"
+      placeholder="Notiz für das nächste Mal"
+    ></textarea>
+  </p-fluid>
+  <button
+    pButton
+    [disabled]="
+      (!phase && !note.trim() && record === null) ||
+      !!(
+        learnedNow &&
+        record !== null &&
+        (record <= (data.records[selected.id] || 0) || record % 1)
+      )
+    "
+    (click)="submit()"
+  >
+    {{
+      !phase
+        ? "Speichern"
+        : index + 1 === blocks.length
+          ? "Training abschließen"
+          : "Speichern & weiter"
+    }}
+  </button>
+  @if (
+    learnedNow &&
+    record !== null &&
+    (record % 1 || record <= (data.records[selected.id] || 0))
+  ) {
+    <p role="alert">
+      Gib eine ganze Zahl über {{ data.records[selected.id] || 0 }} ein.
+    </p>
+  }
+  @if (!phase && saved) {
+    <small role="status">Gespeichert</small>
+  }
+</ng-template>
+<ng-template #finishButton>
+  <button
+    class="master"
+    [class.earned]="learnedNow"
+    [class.celebrate]="celebrate"
+    (click)="complete()"
+    [attr.aria-pressed]="learnedNow"
+  >
+    <i
+      class="pi"
+      [class.pi-trophy]="!learnedNow"
+      [class.pi-check-circle]="learnedNow"
+    ></i>
+    {{ learnedNow ? "Skill gelernt" : "Skill abschließen" }}
+    @if (celebrate) {
+      <span class="sparks" aria-hidden="true">✦ ✧ ✦</span>
+    }
+  </button>
+</ng-template>

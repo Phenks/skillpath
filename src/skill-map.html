@@ -1,0 +1,163 @@
+<div class="mapbar">
+  <div class="modes">
+    <button [attr.aria-pressed]="!route()" (click)="mode(false)">
+      Stufe {{ selected().level }}
+    </button>
+    <button [attr.aria-pressed]="route()" (click)="mode(true)">
+      Mein Lernweg
+    </button>
+  </div>
+  <div class="controls">
+    <button aria-label="Verkleinern" (click)="scale(-0.15)">
+      <i class="pi pi-minus"></i>
+    </button>
+    <button (click)="reset()" title="Originalgröße">
+      {{ (zoom() * 100).toFixed(0) }} %
+    </button>
+    <button aria-label="Vergrößern" (click)="scale(0.15)">
+      <i class="pi pi-plus"></i>
+    </button>
+    <button
+      aria-label="Karte einpassen"
+      title="Karte einpassen"
+      (click)="fit()"
+    >
+      <i class="pi pi-expand"></i>
+    </button>
+  </div>
+</div>
+<div class="legend">
+  <span><i class="selectedKey"></i>Auswahl</span>
+  <span><i class="pi pi-check-circle"></i>Gelernt</span>
+  <span><i class="successorKey"></i>Direkt danach</span>
+  @if (pannable()) {
+    <span class="panHint"
+      ><i class="pi pi-arrows-alt"></i>Zum Verschieben ziehen</span
+    >
+  }
+</div>
+<div
+  #viewport
+  class="viewport"
+  tabindex="0"
+  role="region"
+  aria-label="Lernkarte"
+  [class.pannable]="pannable()"
+  [class.dragging]="dragging()"
+  (pointerdown)="beginPan($event)"
+  (pointermove)="pan($event)"
+  (pointerup)="endPan($event)"
+  (pointercancel)="endPan($event)"
+  (lostpointercapture)="endPan($event)"
+>
+  <div
+    class="frame"
+    [style.width.px]="scene().width * zoom()"
+    [style.height.px]="scene().height * zoom()"
+  >
+    <div
+      class="canvas"
+      [style.width.px]="scene().width"
+      [style.height.px]="scene().height"
+      [style.transform]="'scale(' + zoom() + ')'"
+    >
+      <svg
+        [attr.width]="scene().width"
+        [attr.height]="scene().height"
+        aria-hidden="true"
+      >
+        <defs>
+          @for (color of ["#a1a5bb", "#7047ef"]; track color; let i = $index) {
+            <marker
+              [attr.id]="'arrow' + i"
+              markerWidth="7"
+              markerHeight="7"
+              refX="6"
+              refY="3"
+              orient="auto"
+              markerUnits="userSpaceOnUse"
+            >
+              <path d="M0 0L6 3L0 6Z" [attr.fill]="color" />
+            </marker>
+          }
+        </defs>
+        @for (edge of scene().edges; track $index) {
+          <path
+            [attr.d]="edge.d"
+            stroke-linejoin="round"
+            fill="none"
+            [attr.stroke]="edge.active ? '#7047ef' : '#a1a5bb'"
+            [attr.stroke-width]="edge.active ? 2.5 : 1.5"
+            [attr.marker-end]="edge.active ? 'url(#arrow1)' : 'url(#arrow0)'"
+          />
+        }
+      </svg>
+      @for (n of scene().nodes; track n.s.id) {
+        <button
+          class="node"
+          [class.successor]="n.successor && !learned().includes(n.s.id)"
+          [class.learned]="learned().includes(n.s.id)"
+          [attr.aria-pressed]="n.s === selected()"
+          [style.width.px]="n.width"
+          [style.height.px]="n.height"
+          [style.left.px]="n.x"
+          [style.top.px]="n.y"
+          (click)="activate($event, n.s)"
+        >
+          <span
+            >STUFE {{ n.s.level }}
+            @if (learned().includes(n.s.id)) {
+              <i class="pi pi-check-circle"></i> Gelernt
+            } @else if (n.successor) {
+              <i class="pi pi-arrow-right"></i> Danach
+            }
+          </span>
+          {{ n.s.name }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+<p>
+  Pfeile zeigen die empfohlene Reihenfolge.
+  @if (route()) {
+    Du siehst alle Vorstufen und die direkten Folgeübungen.
+  } @else {
+    Du siehst die Stufe und ihre direkten Vorstufen.
+  }
+</p>
+<div class="neighbors">
+  @for (
+    list of [parents(selected()), children(selected())];
+    track $index;
+    let i = $index
+  ) {
+    <div>
+      <strong>{{ i ? "DANACH" : "VORHER" }}</strong>
+      <div>
+        @for (s of list; track s.id) {
+          <button
+            class="pill"
+            [class.learned]="learned().includes(s.id)"
+            (click)="choose.emit(s)"
+          >
+            @if (learned().includes(s.id)) {
+              <i class="pi pi-check-circle" aria-label="Gelernt"></i>
+            }
+            {{ s.name }}
+          </button>
+        } @empty {
+          <small>{{ i ? "Keine weiteren Verbindungen" : "Startpunkt" }}</small>
+        }
+      </div>
+    </div>
+  }
+</div>
+@if (selected().sources.length) {
+  <small
+    >Weiterführende Quellen
+    @for (url of selected().sources; track url; let i = $index) {
+      <a [href]="url" target="_blank" rel="noopener">Quelle {{ i + 1 }} ↗</a>
+    }
+  </small>
+}
