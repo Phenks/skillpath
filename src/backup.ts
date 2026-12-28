@@ -21,6 +21,8 @@ type Data = {
     text: string;
     seconds: number;
     session: number;
+    comboIds?: number[];
+    rounds?: number;
   }[];
 };
 
@@ -67,7 +69,19 @@ export function parseBackup(value: unknown): Data {
       !natural(session)
     )
       throw Error("Tagebuch");
-    return { name, date, text, seconds, session };
+    const { comboIds, rounds } = item;
+    if (
+      comboIds !== undefined &&
+      (!Array.isArray(comboIds) ||
+        comboIds.length < 2 ||
+        comboIds.length > 3 ||
+        new Set(comboIds).size !== comboIds.length ||
+        !comboIds.every((id) => ids.has(id)))
+    )
+      throw Error("Kombi");
+    if (rounds !== undefined && (!comboIds || !natural(rounds)))
+      throw Error("Runden");
+    return { name, date, text, seconds, session, comboIds, rounds };
   });
   if (!object(records) || !object(reviews))
     throw Error("Rekorde oder Wiederholungen");

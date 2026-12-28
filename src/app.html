@@ -46,9 +46,44 @@
       </div>
       <div class="workout">
         <section>
-          <h1>{{ selected.name }}</h1>
-          <p>{{ selected.desc }}</p>
-          <b>Ziel · {{ selected.goal }}</b>
+          @if (combo) {
+            <h1>Kombi-Loop</h1>
+            <p>
+              Wiederhole die Folge so oft wie möglich. Zähle nur ganze Runden.
+            </p>
+            <div class="loop">
+              @for (move of combo; track move.id) {
+                <div>
+                  <b>{{ reps(move) }} ×</b> {{ move.name }}
+                </div>
+              }
+            </div>
+            @if (bestRounds) {
+              <p>
+                <i class="pi pi-trophy"></i> Bestleistung in
+                {{ clock(current.time) }} · {{ bestRounds }} Runden
+              </p>
+            }
+          } @else {
+            <h1>{{ selected.name }}</h1>
+            <p>{{ selected.desc }}</p>
+            @if (challenge) {
+              <div class="challenge">
+                <i class="pi pi-trophy"></i>
+                @if (data.records[selected.id]; as best) {
+                  <b>Knacke {{ best }} {{ unit }}</b>
+                } @else {
+                  <b>Stelle deinen ersten Rekord auf</b>
+                }
+                <p>
+                  Mehrere Versuche, ein Ergebnis. Merke dir deinen besten
+                  fehlerfreien Durchgang.
+                </p>
+              </div>
+            } @else {
+              <b>Ziel · {{ selected.goal }}</b>
+            }
+          }
           @if (phase === "practice") {
             <div class="timer" [class.lastSeconds]="remaining <= 5">
               {{ clock(remaining) }}
@@ -69,13 +104,13 @@
               </button>
             </div>
           } @else {
-            <p>{{ clock(elapsed) }} geübt · Nimm dir Zeit für eine Pause.</p>
+            <p>{{ clock(elapsed) }} geübt</p>
           }
           @if (index + 1 < blocks.length) {
             <div class="upcoming">
               <small>Als Nächstes</small>
               <h3>
-                {{ blocks[index + 1].s.name }} ·
+                {{ blockName(blocks[index + 1]) }} ·
                 {{ clock(blocks[index + 1].time) }}
               </h3>
             </div>
@@ -83,7 +118,24 @@
         </section>
         <section class="card pad">
           @if (phase === "practice") {
-            @if (safeVideo) {
+            @if (combo) {
+              <strong><i class="pi pi-sync"></i> EINE RUNDE</strong>
+              <h2>{{ combo.length }} Skills im Wechsel</h2>
+              <p>
+                Nach {{ combo[combo.length - 1].name }} direkt wieder mit
+                {{ combo[0].name }} beginnen.
+              </p>
+              @for (move of combo; track move.id) {
+                <a
+                  class="clip"
+                  [href]="move.url"
+                  target="_blank"
+                  rel="noopener"
+                  (click)="pause()"
+                  ><i class="pi pi-play-circle"></i>{{ move.name }} ↗</a
+                >
+              }
+            } @else if (safeVideo) {
               <iframe
                 [src]="safeVideo"
                 title="Tutorial"
@@ -96,12 +148,24 @@
                 Seil aus den Handgelenken.
               </p>
             }
-            @if (selected.url) {
+            @if (!combo && selected.url) {
               <a [href]="selected.url" target="_blank" rel="noopener"
                 >{{ selected.demo ? "Demo" : "Tutorial" }} öffnen ↗</a
               >
             }
           } @else {
+            @if (!lastBlock) {
+              <div class="rest" [class.waiting]="editing">
+                <div>
+                  <strong>PAUSE</strong><b>{{ clock(restLeft) }}</b>
+                </div>
+                <span aria-live="polite">{{
+                  editing
+                    ? "Deine Eingabe bleibt offen. Mit Speichern startest du den nächsten Block."
+                    : "Danach startet der nächste Block automatisch."
+                }}</span>
+              </div>
+            }
             <h2>Feedback</h2>
             <ng-container *ngTemplateOutlet="entry"></ng-container>
           }
@@ -573,15 +637,15 @@
             </p>
           </details>
           <p>
-            Nimm dir nach jedem Block Zeit für eine Pause und dein Feedback.
-            Diese Zeit zählt extra.
+            Starte locker in den ersten Block. Die Pause zwischen den Blöcken
+            ist für Feedback und Ergebnisse reserviert.
           </p>
           <div class="planBlocks">
             @for (b of blocks; track b; let i = $index) {
               <div class="stat">
                 <span class="stepNo">{{ i + 1 }}</span>
                 <div>
-                  {{ b.s.name }}<small>{{ b.label }}</small>
+                  {{ blockName(b) }}<small>{{ b.label }}</small>
                 </div>
                 <b>{{ clock(b.time) }}</b>
               </div>
@@ -644,9 +708,24 @@
               }
             }
           }
+          <label
+            >Pause zwischen Blöcken<select
+              aria-label="Pause zwischen Blöcken"
+              [(ngModel)]="restSeconds"
+              (ngModelChange)="rememberRest($event)"
+            >
+              @for (n of [5, 15, 30, 45, 60, 90, 120]; track n) {
+                <option [ngValue]="n">{{ n }} Sek.</option>
+              }
+            </select></label
+          >
           <p class="planTotal">
             {{ blocks.length }} Blöcke · {{ valid ? duration : 0 }} Min. reine
             Trainingszeit
+            @if (blocks.length > 1) {
+              <br />Mit Pausen ca.
+              {{ clock(duration * 60 + (blocks.length - 1) * restSeconds) }}
+            }
           </p>
           <button pButton [disabled]="!blocks.length" (click)="start()">
             Training starten
@@ -670,38 +749,54 @@
       <button
         class="pill"
         [class.chosen]="feeling === f"
-        (click)="feeling = f; checkpoint()"
+        (click)="hold(); feeling = f; checkpoint()"
         [attr.aria-pressed]="feeling === f"
       >
         {{ f }}
       </button>
     }
   }
-  @if (phase) {
-    <ng-container *ngTemplateOutlet="finishButton"></ng-container>
-    @if (learnedNow) {
-      <small class="preview" aria-live="polite">{{
-        nextReviewDays === 1
-          ? "Morgen wiederholen"
-          : "In " + nextReviewDays + " Tagen wiederholen"
-      }}</small>
-    }
-  }
-  @if (learnedNow) {
+  @if (combo) {
     <label
-      >Neuer Rekord in {{ unit }} (bisher
-      {{ data.records[selected.id] || 0 }})<input
+      >Ganze Runden<input
         type="number"
-        [(ngModel)]="record"
-        (ngModelChange)="saved = false; checkpoint()"
-        [min]="(data.records[selected.id] || 0) + 1"
+        min="0"
+        [(ngModel)]="rounds"
+        (focus)="hold()"
+        (ngModelChange)="hold(); checkpoint()"
     /></label>
+    <small>Eine Bewertung für alle Skills der Kombi.</small>
+  } @else {
+    @if (phase) {
+      @if (!challenge) {
+        <ng-container *ngTemplateOutlet="finishButton"></ng-container>
+      }
+      @if (learnedNow) {
+        <small class="preview" aria-live="polite">{{
+          nextReviewDays === 1
+            ? "Morgen wiederholen"
+            : "In " + nextReviewDays + " Tagen wiederholen"
+        }}</small>
+      }
+    }
+    @if (learnedNow) {
+      <label
+        >{{ challenge ? "Bester Versuch" : "Neuer Rekord" }} in
+        {{ unit }} (bisher {{ data.records[selected.id] || 0 }})<input
+          type="number"
+          [(ngModel)]="record"
+          (focus)="hold()"
+          (ngModelChange)="saved = false; checkpoint()"
+          [min]="challenge ? 1 : (data.records[selected.id] || 0) + 1"
+      /></label>
+    }
   }
   <p-fluid>
     <textarea
       pTextarea
       rows="4"
       aria-label="Trainingsnotiz"
+      (focus)="hold()"
       [(ngModel)]="note"
       (ngModelChange)="editNote($event)"
       placeholder="Notiz für das nächste Mal"
@@ -709,14 +804,7 @@
   </p-fluid>
   <button
     pButton
-    [disabled]="
-      (!phase && !note.trim() && record === null) ||
-      !!(
-        learnedNow &&
-        record !== null &&
-        (record <= (data.records[selected.id] || 0) || record % 1)
-      )
-    "
+    [disabled]="(!phase && !note.trim() && record === null) || invalidResult"
     (click)="submit()"
   >
     {{
@@ -727,13 +815,11 @@
           : "Speichern & weiter"
     }}
   </button>
-  @if (
-    learnedNow &&
-    record !== null &&
-    (record % 1 || record <= (data.records[selected.id] || 0))
-  ) {
+  @if (invalidResult) {
     <p role="alert">
-      Gib eine ganze Zahl über {{ data.records[selected.id] || 0 }} ein.
+      Bitte eine ganze Zahl ab
+      {{ combo ? 0 : challenge ? 1 : (data.records[selected.id] || 0) + 1 }}
+      eingeben.
     </p>
   }
   @if (!phase && saved) {

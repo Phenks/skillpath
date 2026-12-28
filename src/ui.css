@@ -1570,3 +1570,105 @@ select:focus-visible,
     font-size: 16px;
   }
 }
+.loop {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0;
+}
+.loop div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(16px, 1.3vw, 23px);
+  font-weight: 600;
+}
+.loop b {
+  border-radius: 11px;
+  background: #eeeaff;
+  color: var(--v);
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+.clip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  text-decoration: none;
+}
+.challenge,
+.rest {
+  background: #fff4db;
+  color: #895108;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0;
+}
+.challenge i {
+  margin-right: 8px;
+}
+.challenge p {
+  margin-bottom: 0;
+}
+.rest {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #edeaff;
+  color: #463693;
+  margin: 0 0 16px;
+}
+.rest.waiting {
+  background: #ecf9f5;
+  color: #10654c;
+}
+.rest b {
+  display: block;
+  font-size: clamp(28px, 3vw, 46px);
+  font-variant-numeric: tabular-nums;
+}
+.rest span {
+  line-height: 1.45;
+  font-size: 14px;
+}
+.rest strong {
+  color: inherit;
+}
+@media (min-width: 640px) {
+  .planBlocks {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 639px) {
+  .workout:has(.rest) {
+    gap: 0;
+  }
+  .workout:has(.rest) .upcoming {
+    margin: 0 0 10px;
+    padding: 6px 0;
+  }
+  .workout:has(.rest) section:first-child > p {
+    display: none;
+  }
+  .workout:has(.rest) h1 {
+    font-size: 21px;
+  }
+  .workout:has(.rest) .loop {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .workout:has(.rest) .loop div {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .workout:has(.rest) .loop b {
+    padding: 4px;
+  }
+  .rest {
+    padding: 10px;
+    gap: 12px;
+  }
+}

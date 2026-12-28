@@ -85,13 +85,22 @@ try {
   const chooser = page.getByRole("group", { name: "Trainingsziel" });
   const selectedGoal = chooser.locator("button[aria-pressed=true] b");
   const blocks = page.locator(".planBlocks .stat");
+  const rest = page.getByLabel("Pause zwischen Blöcken");
+  const restValues = await rest
+    .locator("option")
+    .evaluateAll((options) =>
+      options.map((o) => Number(o.value.split(":").at(-1))),
+    );
+  assert.deepEqual(restValues, [5, 15, 30, 45, 60, 90, 120]);
+  assert.equal(Number((await rest.inputValue()).split(":").at(-1)), 30);
   const preset = async (minutes) => {
     await click(minutes + " min");
     assert.equal(
       await page.locator(".settings input[type=number]").inputValue(),
       String(minutes),
     );
-    const times = await blocks.locator("b").allTextContents();
+    assert.equal(await blocks.count(), minutes / 5);
+    const times = await blocks.locator(":scope > b").allTextContents();
     const seconds = times.map((time) => {
       const [m, s] = time.trim().split(":").map(Number);
       return 60 * m + s;
@@ -103,10 +112,9 @@ try {
   };
   assert.equal(await selectedGoal.innerText(), "Neues lernen");
   await preset(15);
-  assert.match(
-    await page.locator(".targetList").innerText(),
-    /Boxer Step.*Alternating Step/,
-  );
+  assert.match(await blocks.nth(0).innerText(), /Boxer Step/);
+  assert.match(await blocks.nth(1).innerText(), /Single Bounce/);
+  assert.match(await blocks.nth(2).innerText(), /Alternating Step/);
   await chooser.getByText("Gelerntes festigen", { exact: true }).click();
   assert.equal(await selectedGoal.innerText(), "Gelerntes festigen");
   await preset(10);
@@ -118,18 +126,19 @@ try {
   await chooser.getByText("Grundlagen", { exact: true }).click();
   assert.equal(await selectedGoal.innerText(), "Grundlagen");
   await preset(20);
-  await blocks.filter({ hasText: "Seilführung" }).first().waitFor();
-  await blocks.filter({ hasText: "Fußarbeit" }).first().waitFor();
+  assert.match(
+    await blocks.first().innerText(),
+    /Single Bounce|Rhythmus|Grundlagen/,
+  );
   assert.equal(await page.locator(".settings p-select").count(), 0);
   await chooser.getByText("Neues lernen", { exact: true }).click();
   await preset(5);
-  assert.match(await page.locator(".targetList").innerText(), /Boxer Step/);
-  assert.doesNotMatch(
-    await page.locator(".targetList").innerText(),
-    /Alternating Step/,
-  );
-  await page.locator("input[type=number]").fill("3");
+  assert.match(await blocks.first().innerText(), /Boxer Step/);
+  assert.doesNotMatch(await blocks.first().innerText(), /Alternating Step/);
+  await preset(15);
+  await rest.selectOption({ index: restValues.indexOf(5) });
   await click("Training starten");
+  await page.locator(".session h1").filter({ hasText: "Boxer Step" }).waitFor();
   await click("Pause");
   await click("Später weiter");
   await page.reload();
@@ -138,21 +147,36 @@ try {
   assert.equal(await page.locator("[role=dialog]").count(), 0);
   await page.screenshot({ path: "dist/session.png" });
   await click("Block abschließen");
+  assert.equal(await page.locator(".session input[type=number]").count(), 0);
+  await click("Skill abschließen");
+  await page.locator(".session input[type=number]").fill("70");
   await click("Okay");
   await page.getByLabel("Trainingsnotiz").fill("Testnotiz");
+  // An edited draft must stay open even after the five-second break expires.
+  await page.waitForTimeout(5300);
+  assert.equal(
+    await page.getByLabel("Trainingsnotiz").inputValue(),
+    "Testnotiz",
+  );
+  await click("Später weiter");
   await page.reload();
   await click("Training fortsetzen");
+  assert.equal(
+    await page.locator(".session input[type=number]").inputValue(),
+    "70",
+  );
   assert.equal(
     await page.getByLabel("Trainingsnotiz").inputValue(),
     "Testnotiz",
   );
   await click("Speichern & weiter");
   await page.waitForSelector("iframe");
+  await page.getByText(/BLOCK 2 VON 3/).waitFor();
+  const beforeRest = Date.now();
   await click("Block abschließen");
-  assert.equal(await page.locator(".session input[type=number]").count(), 0);
-  await click("Skill abschließen");
-  await page.locator(".session input[type=number]").fill("70");
-  await click("Speichern & weiter");
+  // An untouched break, in contrast, must advance automatically.
+  await page.getByText(/BLOCK 3 VON 3/).waitFor();
+  assert(Date.now() - beforeRest >= 4900);
   await click("Block abschließen");
   await click("Training abschließen");
   await click("Zum Tagebuch");
@@ -165,7 +189,7 @@ try {
   await page.locator("app-diary .item button").first().click();
   await page
     .locator(".skillHeader h2")
-    .filter({ hasText: "Single Bounce" })
+    .filter({ hasText: "Boxer Step" })
     .waitFor();
   await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem("skillpath-v1"));
@@ -181,17 +205,38 @@ try {
   });
   await page.reload();
   await click("Training");
-  await page.locator("input[type=number]").fill("3");
-  await page.getByText(/3 Wiederholungen fällig · 2 im Plan/).waitFor();
-  await page.locator(".stat").filter({ hasText: "Boxer Step" }).waitFor();
-  assert.equal(
-    await page.locator(".stat").filter({ hasText: "Side Straddle" }).count(),
-    0,
-  );
-  await page.locator(".stat").filter({ hasText: "High Knee" }).waitFor();
+  await chooser.getByText("Gelerntes festigen", { exact: true }).click();
+  await preset(5);
+  await page.getByText(/3 Wiederholungen fällig · 3 im Plan/).waitFor();
+  for (const move of ["Boxer Step", "High Knee", "Side Straddle"]) {
+    assert((await blocks.first().innerText()).includes(move));
+  }
   await click("Roadmap");
   await page.getByLabel("Skills filtern").selectOption({ label: "Fällig" });
   assert.equal(await page.locator(".skillLink").count(), 3);
+  await click("Training");
+  await chooser.getByText("Gelerntes festigen", { exact: true }).click();
+  await preset(15);
+  await click("Training starten");
+  await page.getByText("Kombi-Loop").waitFor();
+  await click("Block abschließen");
+  await page.getByLabel("Ganze Runden").fill("12");
+  await click("Sehr gut");
+  await click("Speichern & weiter");
+  await click("Ohne Wertung überspringen");
+  await page.locator(".challenge").waitFor();
+  await click("Block abschließen");
+  await page.getByLabel(/Bester Versuch/).fill("90");
+  await click("Training abschließen");
+  await click("Zum Tagebuch");
+  await page.getByText("12 Runden").waitFor();
+  const saved = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("skillpath-v1")),
+  );
+  assert.equal(saved.log[1].comboIds.length, 3);
+  assert.equal(saved.log[1].rounds, 12);
+  assert.match(saved.log[0].text, /Rekord: 90/);
+  for (const id of saved.log[1].comboIds) assert(saved.reviews[id].due > 3);
   await page.getByLabel("Konto").click();
   await page.getByText("Gastprofil").waitFor();
   const file = page.locator("input[type=file]");
@@ -214,7 +259,7 @@ try {
     0,
   );
   await click("Training");
-  await click("5 min");
+  await preset(10);
   await click("Training starten");
   await click("Ohne Wertung überspringen");
   await page.getByText(/BLOCK 2 VON/).waitFor();

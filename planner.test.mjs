@@ -21,22 +21,46 @@ function plan(options = {}) {
     ...options,
   };
   const blocks = makePlan(skills, input);
+  const rounds = Math.max(1, Math.round(input.duration / 5));
+  assert.equal(blocks.length, rounds);
   assert.equal(
     blocks.reduce((sum, b) => sum + b.time, 0),
     input.duration * 60,
   );
-  for (const { s, time, label, kind } of blocks) {
+  for (const { s, time, label, kind, combo } of blocks) {
     assert.ok(all.includes(s.id));
     assert.ok(Number.isInteger(time) && time > 0);
     assert.ok(label.trim());
-    assert.ok(["warm", "new", "review", "basic", "focus"].includes(kind));
+    assert.ok(Math.abs(time - (input.duration * 60) / rounds) < 1);
+    assert.ok(
+      ["new", "review", "basic", "focus", "combo", "challenge"].includes(kind),
+    );
+    if (kind === "combo") {
+      assert.ok(combo?.length >= 2);
+      assert.ok(combo.some((move) => move.id === s.id));
+      assert.ok(new Set(combo.map((move) => move.id)).size >= 2);
+    }
+    for (const move of combo ?? [s]) {
+      assert.ok(all.includes(move.id));
+      if (move.requires) {
+        assert.ok(input.records[move.requires.id] >= move.requires.record);
+      }
+      if (
+        kind === "challenge" ||
+        (input.goal === "review" && input.done.length)
+      ) {
+        assert.ok(input.done.includes(move.id));
+      }
+      if (input.goal === "basic") assert.ok(move.level <= 2);
+    }
   }
   return blocks;
 }
 
 for (const goal of goals) {
   test(goal + " fills short, intermediate and maximum durations", () => {
-    for (const duration of [3, 4, 17, 90]) plan({ duration, goal });
+    for (const duration of [3, 4, 7, 8, 15, 17, 38, 89, 90])
+      plan({ duration, goal });
   });
   test(goal + " handles empty progress and a fully learned catalog", () => {
     plan({ goal, done: [], due: [] });
@@ -47,8 +71,45 @@ for (const goal of goals) {
 test("learning follows catalog order and includes learned practice", () => {
   const blocks = plan();
   const unseen = blocks.filter(({ s }) => ![0, 1].includes(s.id));
-  assert.equal(unseen[0]?.s.id, 27);
-  assert.ok(blocks.some(({ s }) => s.id === 1));
+  assert.deepEqual(
+    unseen.map(({ s }) => s.id),
+    [27, 3],
+  );
+  assert.ok(
+    blocks.some(({ s, combo }) => s.id === 1 || combo?.some((m) => m.id === 1)),
+  );
+  assert.deepEqual(
+    blocks.map((b) => b.time),
+    [300, 300, 300],
+  );
+});
+
+test("three minutes go directly to the requested goal", () => {
+  assert.equal(plan({ duration: 3 })[0].s.id, 27);
+  assert.equal(plan({ duration: 3, goal: "review" })[0].s.id, 1);
+  assert.ok(plan({ duration: 3, goal: "basic" })[0].s.basicOrder !== undefined);
+});
+
+test("long reviews combine learned moves and challenge learned skills", () => {
+  const done = skills.filter((s) => s.level <= 2).map((s) => s.id);
+  const blocks = plan({ goal: "review", duration: 90, done, due: done });
+  assert.ok(blocks.some((b) => b.kind === "combo"));
+  assert.ok(blocks.some((b) => b.kind === "challenge"));
+});
+
+test("one learned move cannot create a review combination", () => {
+  const blocks = plan({ goal: "review", done: [0], due: [0], duration: 30 });
+  assert.ok(blocks.every((b) => !b.combo?.length));
+});
+
+test("short review sets vary transitions and finish with a record attempt", () => {
+  const blocks = plan({ goal: "review", done: [27, 1, 7], due: [27, 1, 7] });
+  assert.deepEqual(
+    blocks[0].combo.map((s) => s.id),
+    [27, 1, 7],
+  );
+  assert.notDeepEqual(blocks[0].combo, blocks[1].combo);
+  assert.equal(blocks[2].kind, "challenge");
 });
 
 test("a chosen ready skill survives even the shortest learning session", () => {

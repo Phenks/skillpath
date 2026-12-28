@@ -63,6 +63,20 @@
             @if (e.session) {
               <small>{{ duration(e.seconds) }}</small>
             }
+            @if (e.comboIds?.length || e.rounds != null) {
+              <div class="combo">
+                @for (id of e.comboIds; track $index) {
+                  @if (byId().get(id); as part) {
+                    <button (click)="selectSkill.emit(id)">
+                      {{ $index + 1 }} · {{ part.name }}
+                    </button>
+                  }
+                }
+                @if (e.rounds != null) {
+                  <b>{{ e.rounds }} {{ e.rounds === 1 ? "Runde" : "Runden" }}</b>
+                }
+              </div>
+            }
             <div class="note">{{ e.text }}</div>
           </div>
         }

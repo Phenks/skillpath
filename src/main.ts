@@ -32,6 +32,7 @@ type Checkpoint = {
     label: string;
     time: number;
     kind?: Block<Skill>["kind"];
+    comboIds?: number[];
   }[];
   session: number;
   index: number;
@@ -46,8 +47,14 @@ type Checkpoint = {
   learnedNow: boolean;
   record: number | null;
   skipped: number;
+  restSeconds?: number;
+  restLeft?: number;
+  rounds?: number | null;
+  editing?: boolean;
 };
 type Entry = {
+  comboIds?: number[];
+  rounds?: number;
   name: string;
   date: string;
   text: string;
@@ -134,6 +141,7 @@ class App {
     this.cd.markForCheck();
   }
   resetView() {
+    this.restSeconds = this.preferredRest();
     this.recovery = this.readSession();
     this.mapMode = false;
     this.drafts.clear();
@@ -191,11 +199,17 @@ class App {
   }
   get recentEntries() {
     return this.data.log
-      .filter((e) => e.name === this.selected.name)
+      .filter(
+        (e) =>
+          e.name === this.selected.name ||
+          e.comboIds?.includes(this.selected.id),
+      )
       .slice(0, 3);
   }
   get plannedReviews() {
-    return this.due.filter((s) => this.blocks.some((b) => b.s === s)).length;
+    return this.due.filter((s) =>
+      this.blocks.some((b) => b.s === s || b.combo?.includes(s)),
+    ).length;
   }
   open = [this.next.level];
   filter = "Alle Skills";
@@ -292,10 +306,12 @@ class App {
   celebrate = false;
   complete() {
     const s = this.selected;
+    this.hold();
     this.learnedNow = !this.learnedNow;
     this.celebrate = this.learnedNow;
     this.record = null;
     if (this.phase) {
+      this.hold();
       this.checkpoint();
       return;
     }
@@ -357,6 +373,7 @@ class App {
   editNote(value: string) {
     this.saved = false;
     if (this.phase) {
+      this.hold();
       this.checkpoint();
       return;
     }
@@ -424,10 +441,111 @@ class App {
       session,
     });
   }
+  restSeconds = this.preferredRest();
+  preferredRest() {
+    const n = Number(localStorage.getItem(this.storageKey + ":rest"));
+    return [5, 15, 30, 45, 60, 90, 120].includes(n) ? n : 30;
+  }
+  rememberRest(n: number) {
+    localStorage.setItem(this.storageKey + ":rest", String(n));
+  }
+
+  restLeft = 0;
+  rounds: number | null = null;
+  editing = false;
+  get current() {
+    return this.blocks[this.index];
+  }
+  get combo() {
+    return this.phase ? this.current?.combo : undefined;
+  }
+  get challenge() {
+    return !!this.phase && this.current?.kind === "challenge";
+  }
+  get lastBlock() {
+    return this.index + 1 === this.blocks.length;
+  }
+  get invalidResult() {
+    const n = this.combo ? this.rounds : this.record;
+    return (
+      n !== null &&
+      (!Number.isSafeInteger(n) ||
+        n <
+          (this.combo
+            ? 0
+            : this.challenge
+              ? 1
+              : (this.data.records[this.selected.id] ?? 0) + 1))
+    );
+  }
+  get bestRounds() {
+    const ids = this.combo?.map((s) => s.id).join(",");
+    if (!ids) return 0;
+    return this.data.log.reduce(
+      (n, e) =>
+        e.comboIds?.join(",") === ids && e.seconds === this.current.time
+          ? Math.max(n, e.rounds ?? 0)
+          : n,
+      0,
+    );
+  }
+  blockName(b: Block<Skill>) {
+    return (
+      b.combo?.map((s) => this.reps(s) + " × " + s.name).join(" → ") ?? b.s.name
+    );
+  }
+  reps(s: Skill) {
+    return s.level > 2 ? 2 : 5;
+  }
+  hold() {
+    if (this.phase === "feedback" && !this.editing) {
+      this.editing = true;
+      this.checkpoint();
+    }
+  }
+  startRest() {
+    const until = Date.now() + this.restLeft * 1000;
+    this.interval = window.setInterval(() => {
+      const previous = this.restLeft;
+      this.restLeft = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+      if (!this.restLeft) {
+        this.pause();
+        if (!this.editing && !this.invalidResult) this.submit();
+      } else if (previous !== this.restLeft && this.restLeft % 5 === 0)
+        this.checkpoint();
+      this.cd.markForCheck();
+    }, 200);
+  }
   submit() {
     const s = this.selected,
       training = this.phase === "feedback";
+    if (this.invalidResult) return;
+    if (training) this.pause();
     const lines = [this.feeling, this.note.trim()];
+    if (this.combo) {
+      const reviews = (this.data.reviews ??= {});
+      for (const move of this.combo)
+        if (this.done(move))
+          reviews[move.id] = grade(reviews[move.id], this.feeling);
+      this.log(
+        "Kombi · " + this.blockName(this.current),
+        lines.filter(Boolean).join(" · ") || "Geübt",
+        this.elapsed,
+        this.session,
+      );
+      this.data.log[0].comboIds = this.combo.map((move) => move.id);
+      if (this.rounds !== null) this.data.log[0].rounds = this.rounds;
+      this.save();
+      this.practiced += this.elapsed;
+      this.advance();
+      return;
+    }
+    if (
+      this.challenge &&
+      this.record &&
+      this.record <= (this.data.records[s.id] ?? 0)
+    )
+      lines.push("Versuch: " + this.record + " " + s.unit);
     if (training) {
       const reviews = (this.data.reviews ??= {});
       if (this.learnedNow) reviews[s.id] = grade(reviews[s.id], this.feeling);
@@ -450,6 +568,7 @@ class App {
       this.data.records[s.id] = this.record;
       lines.push("Rekord: " + this.record + " " + this.unit);
     }
+    if (this.challenge) lines.unshift("Rekordversuch");
     if (training || lines.some(Boolean))
       this.log(
         s.name,
@@ -521,11 +640,16 @@ class App {
         id: b.s.id,
         label: b.label,
         kind: b.kind,
+        comboIds: b.combo?.map((s) => s.id),
         time: b.time,
       })),
       session: this.session,
       index: this.index,
       skipped: this.skipped,
+      restSeconds: this.restSeconds,
+      restLeft: this.restLeft,
+      rounds: this.rounds,
+      editing: this.editing,
       practiced: this.practiced,
       remaining: this.remaining,
       phase: this.phase,
@@ -559,6 +683,10 @@ class App {
     this.session = c.session;
     this.index = c.index;
     this.skipped = c.skipped;
+    this.restSeconds = c.restSeconds ?? 30;
+    this.restLeft = c.restLeft ?? 0;
+    this.rounds = c.rounds ?? null;
+    this.editing = c.editing ?? true;
     this.duration = c.duration;
     this.focus = c.focus;
     this.practiced = c.practiced;
@@ -567,6 +695,7 @@ class App {
       time: b.time,
       label: b.label,
       kind: b.kind ?? "focus",
+      combo: b.comboIds?.map((id) => skills.find((s) => s.id === id)!),
     }));
     const block = this.blocks[this.index];
     this.prepare(block.s);
@@ -577,6 +706,7 @@ class App {
     this.record = c.record;
     if (c.phase === "feedback") this.learnedNow = c.learnedNow;
     this.recovery = null;
+    if (this.phase === "feedback" && this.restLeft > 0) this.startRest();
     window.scrollTo(0, 0);
   }
   @HostListener("window:keydown.space", ["$event"])
@@ -623,7 +753,9 @@ class App {
   }
   get mix() {
     const total = this.duration * 60;
-    const warm = this.blocks[0]?.time ?? 0;
+    const warm = this.blocks
+      .filter((b) => b.kind === "warm")
+      .reduce((n, b) => n + b.time, 0);
     const fresh = this.blocks
       .filter((b) => b.kind !== "warm" && !this.done(b.s))
       .reduce((sum, b) => sum + b.time, 0);
@@ -701,6 +833,9 @@ class App {
     const b = this.blocks[this.index];
     this.prepare(b.s);
     this.note = "";
+    this.editing = false;
+    this.rounds = null;
+    this.restLeft = 0;
     this.remaining = b.time;
     this.phase = "practice";
     window.scrollTo(0, 0);
@@ -727,7 +862,9 @@ class App {
     this.pause();
     this.elapsed = this.blocks[this.index].time - this.remaining;
     this.phase = "feedback";
-    if (this.learnedNow) this.feeling = "Okay";
+    this.feeling = "";
+    this.restLeft = this.lastBlock ? 0 : this.restSeconds;
+    if (this.restLeft) this.startRest();
     this.checkpoint();
     window.scrollTo(0, 0);
   }

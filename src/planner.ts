@@ -1,5 +1,6 @@
 export type Goal = "learn" | "review" | "basic";
-export type Kind = "warm" | "new" | "review" | "basic" | "focus";
+export type Kind =
+  "warm" | "new" | "review" | "basic" | "focus" | "combo" | "challenge";
 type Move = {
   id: number;
   level: number;
@@ -16,7 +17,13 @@ type Options = {
   records: Record<number, number>;
   reviews?: Record<number, { box: number; due: number }>;
 };
-export type Block<S> = { s: S; time: number; kind: Kind; label: string };
+export type Block<S> = {
+  s: S;
+  time: number;
+  kind: Kind;
+  combo?: S[];
+  label: string;
+};
 
 export function makePlan<S extends Move>(
   skills: S[],
@@ -56,88 +63,94 @@ export function makePlan<S extends Move>(
       : goal === "basic"
         ? basics.find((s) => s === requested)
         : requested;
-  const warm =
-    goal === "basic"
-      ? basics[0]
-      : (learned.find((s) => s.level === 0 && s !== pinned) ??
-        learned.find((s) => s.level === 0) ??
-        (goal === "review" ? learned[0] : (ready[0] ?? learned[0])));
-  if (!warm) return [];
+  // Combine continuous forward moves only. Stops, back turns and power
+  // tricks get their own blocks rather than arbitrary transitions.
+  const linkable = (s: S) =>
+    s.level <= 1 ? s.id !== 31 : [5, 6, 7, 8, 11, 47, 48].includes(s.id);
   const blocks: Block<S>[] = [];
-  let left = duration * 60;
-  const add = (s: S, time: number, kind: Kind, label: string) => {
-    blocks.push({ s, time, kind, label });
-    left -= time;
-  };
-  add(
-    warm,
-    Math.min(90, Math.floor(left / 5)),
-    "warm",
-    due.has(warm.id) ? "Aufwärmen · Wiederholung" : "Locker aufwärmen",
-  );
-  const pool = (goal === "basic" ? basics : learned).filter((s) => s !== warm);
-  if (done.has(warm.id) || goal === "basic") pool.push(warm);
-  // A small number of new moves leaves space to revisit them after a break.
+  const count = Math.max(1, Math.round(duration / 5));
   const targets = pinned
     ? [pinned]
-    : ready.slice(0, duration < 8 ? 1 : duration < 25 ? 2 : 3);
-  let targetIndex = 0,
-    reviewIndex = 0;
-  for (let i = 0; left > 0; i++) {
+    : ready.slice(0, count < 3 ? 1 : count < 5 ? 2 : 3);
+  const queue = goal === "basic" ? basics : learned;
+  const uses = new Map<number, number>();
+  let newIndex = 0,
+    reviewsDone = 0;
+  for (let i = 0; i < count; i++) {
     const time =
-      left > 120
-        ? Math.min(goal === "learn" && i === 0 ? 100 : 90, left - 45)
-        : left;
-    const last = left === time;
-    if (goal === "basic") {
-      const move =
-        pinned && i % 3 === 0 ? pinned : pool[reviewIndex++ % pool.length];
-      add(
-        move,
+      Math.floor(((i + 1) * duration * 60) / count) -
+      Math.floor((i * duration * 60) / count);
+    if (
+      goal === "learn" &&
+      targets.length &&
+      (!learned.length || i % 3 !== 1)
+    ) {
+      const s = targets[newIndex++ % targets.length];
+      blocks.push({
+        s,
         time,
-        "basic",
-        move.level === 2
-          ? "Seilführung"
-          : move.id === 0 || move.id === 1
-            ? "Rhythmus"
-            : "Fußarbeit",
-      );
-      continue;
-    }
-    if (goal === "review" && pinned && i % 3 === 0) {
-      add(pinned, time, "focus", "Fokus · Festigen");
-      continue;
-    }
-    const mix = pool.length && i % 3 === 1 && (!last || i === 1);
-    if (goal === "learn" && targets.length && !mix) {
-      const move = targets[targetIndex++ % targets.length];
-      const repeat = blocks.some((b) => b.s === move);
-      add(
-        move,
-        time,
-        pinned ? "focus" : "new",
-        last && repeat
+        kind: pinned ? "focus" : "new",
+        label: blocks.some((b) => b.s === s)
           ? "Ohne Hilfe abrufen"
-          : repeat
-            ? "Technik vertiefen"
-            : done.has(move.id)
-              ? "Fokus · Festigen"
-              : "Neu lernen",
-      );
-    } else {
-      if (
-        pool.length > 1 &&
-        pool[reviewIndex % pool.length] === blocks.at(-1)?.s
-      )
-        reviewIndex++;
-      const move = pool[reviewIndex++ % pool.length];
-      add(
-        move,
-        time,
-        "review",
-        due.has(move.id) ? "Fällige Wiederholung" : "Festigen",
-      );
+          : "Neu lernen",
+      });
+      continue;
     }
+    const ordered = queue
+      .slice()
+      .sort((a, b) => (uses.get(a.id) ?? 0) - (uses.get(b.id) ?? 0));
+    // When the same moves come around again, vary the transitions.
+    const previous = blocks.at(-1)?.combo;
+    if (
+      previous &&
+      ordered.length > 1 &&
+      ordered[0] === previous[0] &&
+      previous.includes(ordered[1]) &&
+      uses.get(ordered[1].id) === uses.get(ordered[0].id)
+    ) {
+      [ordered[0], ordered[1]] = [ordered[1], ordered[0]];
+    }
+    const s = pinned && goal === "review" && i % 3 === 0 ? pinned : ordered[0];
+    if (!s) return [];
+    const challenge = goal !== "basic" && ++reviewsDone % 3 === 0;
+    const partners = ordered
+      .filter((m) => m !== s && done.has(m.id) && linkable(m))
+      .slice(0, 2);
+    const combo =
+      !challenge && done.has(s.id) && linkable(s) && partners.length
+        ? [s, ...partners]
+        : undefined;
+    for (const move of combo ?? [s])
+      uses.set(move.id, (uses.get(move.id) ?? 0) + 1);
+    if (combo)
+      blocks.push({
+        s,
+        time,
+        combo,
+        kind: "combo",
+        label: "Kombi · Runden sammeln",
+      });
+    else if (challenge)
+      blocks.push({ s, time, kind: "challenge", label: "Rekordversuch" });
+    else if (goal === "basic")
+      blocks.push({
+        s,
+        time,
+        kind: "basic",
+        label:
+          s.level === 2
+            ? "Seilführung"
+            : s.id === 0 || s.id === 1
+              ? "Rhythmus"
+              : "Fußarbeit",
+      });
+    else
+      blocks.push({
+        s,
+        time,
+        kind: s === pinned ? "focus" : "review",
+        label: due.has(s.id) ? "Fällige Wiederholung" : "Festigen",
+      });
   }
   return blocks;
 }

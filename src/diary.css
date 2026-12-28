@@ -71,6 +71,30 @@
 .item + .item {
   border-top: 1px solid var(--line);
 }
+.item > b {
+  overflow-wrap: anywhere;
+}
+.combo {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.combo button {
+  color: #51438b;
+  background: #f1eefc;
+  border-radius: 10px;
+  padding: 8px 12px;
+  max-width: 100%;
+}
+.combo button:hover {
+  text-decoration: underline;
+}
+.combo b {
+  margin-left: auto;
+}
 .note {
   grid-column: 1/-1;
   color: #575c77;

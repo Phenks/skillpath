@@ -7,6 +7,8 @@ type Entry = {
   text: string;
   seconds: number;
   session: number;
+  comboIds?: number[];
+  rounds?: number;
 };
 type Skill = { id: number; name: string; unit: string };
 type Group = { session: number; date: string; seconds: number; items: Entry[] };
@@ -27,6 +29,7 @@ export class Diary {
   readonly filters = [
     "Alle",
     "Trainings",
+    "Kombis",
     "Einzeleinträge",
     "Rekorde",
     "Gelernte Skills",
@@ -34,6 +37,7 @@ export class Diary {
   readonly byName = computed(
     () => new Map(this.skills().map((s) => [s.name, s])),
   );
+  readonly byId = computed(() => new Map(this.skills().map((s) => [s.id, s])));
   readonly bests = computed(() =>
     this.skills().filter((s) => this.records()[s.id] > 0),
   );
@@ -53,9 +57,18 @@ export class Diary {
     const groups: Group[] = [];
     const sessions = new Map<number, Group>();
     for (const e of this.log()) {
-      if (![e.name, e.text, e.date].join(" ").toLowerCase().includes(term))
+      if (
+        term &&
+        ![e.name, e.text, e.date].join(" ").toLowerCase().includes(term) &&
+        !e.comboIds?.some((id) =>
+          this.byId().get(id)?.name.toLowerCase().includes(term),
+        )
+      )
         continue;
       switch (this.filter()) {
+        case "Kombis":
+          if (!e.comboIds?.length) continue;
+          break;
         case "Trainings":
           if (!e.session) continue;
           break;

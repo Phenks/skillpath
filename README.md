@@ -6,11 +6,15 @@ Bei jedem Push auf main prüft GitHub Actions den Katalog und die Trainingslogik
 
 ## Trainingsziele
 
-- **Neues lernen** wählt die ersten offenen Skills mit gelernten Vorstufen und wechselt mit Wiederholungen ab. Unter 8 Minuten gibt es einen neuen Skill, ab 8 Minuten zwei und ab 25 Minuten drei, soweit verfügbar.
+- **Neues lernen** wählt die ersten offenen Skills mit gelernten Vorstufen und wechselt mit Wiederholungen ab. Der Plan enthält bis zu drei neue Skills. Bei 15 Minuten übst du normalerweise zwei neue Skills mit einem Wiederholungsblock dazwischen.
 - **Gelerntes festigen** wiederholt gelernte Skills. Fällige kommen zuerst, danach die niedrigeren Wiederholungsfächer. Ohne gelernte Skills wird ein Grundlagenplan angeboten.
 - **Grundlagen** rotiert zwischen Rhythmus, Fußarbeit und Seilführung. Das optionale Feld `basicOrder` in src/skills.json bestimmt Auswahl und Reihenfolge.
 
 Der optionale Fokus priorisiert einen bestimmten Skill. Die Tests laufen mit `node --experimental-strip-types --test planner.test.mjs review.test.mjs`.
+
+Die gewünschte Übungszeit wird gleichmäßig auf ungefähr fünfminütige Blöcke verteilt. Der Timer für die Pause zwischen den Blöcken ist von 5 bis 120 Sekunden einstellbar. Die Auswahl bleibt auf dem Gerät pro Profil gespeichert. Ohne Eingabe startet der nächste Block automatisch. Wer einen Wert auswählt oder ein Eingabefeld öffnet, kann in Ruhe fertig schreiben und mit „Speichern & weiter“ starten. Den letzten Block schließt du selbst ab.
+
+Kompatible gelernte Schritte bilden Schleifen aus zwei oder drei Skills. Eine gemeinsame Bewertung zählt für jeden beteiligten Skill. Die Rundenzahl lässt sich im Tagebuch nachschlagen. Bestleistungen für Kombinationen vergleichen dieselbe Reihenfolge und volle Blockzeit. Jeder dritte Wiederholungsblock außerhalb des Grundlagenplans ist ein einzelner Rekordversuch. Ein niedrigerer Wert bleibt im Tagebuch und verändert den Rekord nicht.
 
 Angular 20, PrimeNG und statische Dateien. Mit Node 22.23 getestet.
 
