@@ -85,11 +85,11 @@
             }
           }
           @if (phase === "practice") {
-            <div class="timer" [class.lastSeconds]="remaining <= 5">
-              {{ clock(remaining) }}
+            <div class="timer" [class.lastSeconds]="segmentLeft <= 5">
+              {{ clock(segmentLeft) }}
             </div>
             <p-progressbar
-              [value]="100 * (1 - remaining / blocks[index].time)"
+              [value]="100 * (1 - segmentLeft / segmentTime)"
               [showValue]="false"
               [style]="{ height: '8px', marginBottom: '20px' }"
             />
@@ -106,7 +106,11 @@
           } @else {
             <p>{{ clock(elapsed) }} geübt</p>
           }
-          @if (index + 1 < blocks.length) {
+          @if (beforePR) {
+            <div class="upcoming"><small>Direkt im Anschluss · Rekordversuch</small>
+              <h3>{{ current.prSkill?.name }} · {{ clock(prTime) }}</h3>
+            </div>
+          } @else if (index + 1 < blocks.length) {
             <div class="upcoming">
               <small>Als Nächstes</small>
               <h3>
@@ -645,7 +649,11 @@
               <div class="stat">
                 <span class="stepNo">{{ i + 1 }}</span>
                 <div>
-                  {{ blockName(b) }}<small>{{ b.label }}</small>
+                  {{ blockName(b) }}<small>{{ b.label }}
+                    @if (b.prSkill && b.prSeconds) {
+                      · {{ clock(b.time - b.prSeconds) }} → Rekordversuch · {{ b.prSkill.name }} · {{ clock(b.prSeconds) }}
+                    }
+                  </small>
                 </div>
                 <b>{{ clock(b.time) }}</b>
               </div>
@@ -779,7 +787,11 @@
         }}</small>
       }
     }
-    @if (learnedNow) {
+    @if (mixedResult; as pr) {
+      <label>{{ pr.name }} · Bester Versuch in {{ pr.unit }} (bisher {{ data.records[pr.id] || 0 }})
+        <input type="number" min="1" [(ngModel)]="record" (focus)="hold()" (ngModelChange)="hold(); checkpoint()" />
+      </label>
+    } @else if (learnedNow) {
       <label
         >{{ challenge ? "Bester Versuch" : "Neuer Rekord" }} in
         {{ unit }} (bisher {{ data.records[selected.id] || 0 }})<input
@@ -818,7 +830,7 @@
   @if (invalidResult) {
     <p role="alert">
       Bitte eine ganze Zahl ab
-      {{ combo ? 0 : challenge ? 1 : (data.records[selected.id] || 0) + 1 }}
+      {{ combo ? 0 : challenge || mixedResult ? 1 : (data.records[selected.id] || 0) + 1 }}
       eingeben.
     </p>
   }

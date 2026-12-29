@@ -32,6 +32,8 @@ type Checkpoint = {
     label: string;
     time: number;
     kind?: Block<Skill>["kind"];
+    prId?: number;
+    prSeconds?: number;
     comboIds?: number[];
   }[];
   session: number;
@@ -208,7 +210,7 @@ class App {
   }
   get plannedReviews() {
     return this.due.filter((s) =>
-      this.blocks.some((b) => b.s === s || b.combo?.includes(s)),
+      this.blocks.some((b) => b.s === s || b.prSkill === s || b.combo?.includes(s)),
     ).length;
   }
   open = [this.next.level];
@@ -309,7 +311,7 @@ class App {
     this.hold();
     this.learnedNow = !this.learnedNow;
     this.celebrate = this.learnedNow;
-    this.record = null;
+    if (!this.mixedResult) this.record = null;
     if (this.phase) {
       this.hold();
       this.checkpoint();
@@ -459,8 +461,25 @@ class App {
   get combo() {
     return this.phase ? this.current?.combo : undefined;
   }
+  get prTime() {
+    const b = this.current;
+    return b?.prSkill && this.done(b.prSkill) ? b.prSeconds ?? 0 : 0;
+  }
+  get mixedResult() {
+    return this.phase === "feedback" && this.remaining < this.prTime
+      ? this.current.prSkill : undefined;
+  }
+  get beforePR() {
+    return this.phase === "practice" && this.prTime > 0 && this.remaining > this.prTime;
+  }
+  get segmentLeft() {
+    return this.remaining - (this.beforePR ? this.prTime : 0);
+  }
+  get segmentTime() {
+    return this.beforePR ? this.current.time - this.prTime : this.prTime || this.current.time;
+  }
   get challenge() {
-    return !!this.phase && this.current?.kind === "challenge";
+    return !!this.phase && (this.current?.kind === "challenge" || (this.phase === "practice" && this.prTime > 0 && !this.beforePR));
   }
   get lastBlock() {
     return this.index + 1 === this.blocks.length;
@@ -473,7 +492,7 @@ class App {
         n <
           (this.combo
             ? 0
-            : this.challenge
+            : this.challenge || this.mixedResult
               ? 1
               : (this.data.records[this.selected.id] ?? 0) + 1))
     );
@@ -540,6 +559,8 @@ class App {
       this.advance();
       return;
     }
+    const pr = this.mixedResult;
+    const prElapsed = pr ? this.prTime - this.remaining : 0;
     if (
       this.challenge &&
       this.record &&
@@ -560,6 +581,7 @@ class App {
       lines.push("Wieder in Übung");
     }
     if (
+      !pr &&
       this.learnedNow &&
       this.record &&
       this.record > (this.data.records[s.id] || 0) &&
@@ -573,9 +595,17 @@ class App {
       this.log(
         s.name,
         lines.filter(Boolean).join(" · ") || "Geübt",
-        training ? this.elapsed : 0,
+        training ? this.elapsed - prElapsed : 0,
         training ? this.session : 0,
       );
+    if (pr) {
+      const reviews = (this.data.reviews ??= {});
+      reviews[pr.id] = grade(reviews[pr.id], "");
+      const best = this.record && this.record > (this.data.records[pr.id] ?? 0);
+      if (best && this.record) this.data.records[pr.id] = this.record;
+      const result = this.record ? (best ? "Rekord: " : "Versuch: ") + this.record + " " + pr.unit : "Rekordversuch";
+      this.log(pr.name, result, prElapsed, this.session);
+    }
     this.save();
     this.saved = true;
     if (!training) this.drafts.delete(s.id);
@@ -640,6 +670,8 @@ class App {
         id: b.s.id,
         label: b.label,
         kind: b.kind,
+        prId: b.prSkill?.id,
+        prSeconds: b.prSeconds,
         comboIds: b.combo?.map((s) => s.id),
         time: b.time,
       })),
@@ -695,11 +727,13 @@ class App {
       time: b.time,
       label: b.label,
       kind: b.kind ?? "focus",
+      prSkill: skills.find((s) => s.id === b.prId),
+      prSeconds: b.prSeconds,
       combo: b.comboIds?.map((id) => skills.find((s) => s.id === id)!),
     }));
     const block = this.blocks[this.index];
-    this.prepare(block.s);
     this.remaining = c.remaining;
+    this.prepare(c.phase === "practice" && this.prTime && !this.beforePR ? block.prSkill! : block.s);
     this.elapsed = block.time - c.remaining;
     this.note = c.note;
     this.feeling = c.feeling;
@@ -847,6 +881,10 @@ class App {
     this.interval = window.setInterval(() => {
       const previous = this.remaining;
       this.remaining = Math.max(0, Math.ceil((this.end - Date.now()) / 1000));
+      if (previous > this.prTime && this.remaining <= this.prTime && this.prTime) {
+        this.prepare(this.current.prSkill!);
+        this.checkpoint();
+      }
       if (!this.remaining) this.finish();
       else if (previous !== this.remaining && this.remaining % 5 === 0)
         this.checkpoint();
@@ -861,6 +899,10 @@ class App {
   finish() {
     this.pause();
     this.elapsed = this.blocks[this.index].time - this.remaining;
+    if (this.selected !== this.current.s) {
+      this.prepare(this.current.s);
+      this.note = "";
+    }
     this.phase = "feedback";
     this.feeling = "";
     this.restLeft = this.lastBlock ? 0 : this.restSeconds;

@@ -5,6 +5,7 @@ type Move = {
   id: number;
   level: number;
   basicOrder?: number;
+  unit?: string;
   parents: number[];
   requires?: { id: number; record: number };
 };
@@ -19,9 +20,12 @@ type Options = {
 };
 export type Block<S> = {
   s: S;
+  /** Total active seconds, including the optional record attempt at the end. */
   time: number;
   kind: Kind;
   combo?: S[];
+  prSkill?: S;
+  prSeconds?: number;
   label: string;
 };
 
@@ -74,6 +78,8 @@ export function makePlan<S extends Move>(
     : ready.slice(0, count < 3 ? 1 : count < 5 ? 2 : 3);
   const queue = goal === "basic" ? basics : learned;
   const uses = new Map<number, number>();
+  const leastUsed = (a: S, b: S) =>
+    (uses.get(a.id) ?? 0) - (uses.get(b.id) ?? 0);
   let newIndex = 0,
     reviewsDone = 0;
   for (let i = 0; i < count; i++) {
@@ -86,19 +92,35 @@ export function makePlan<S extends Move>(
       (!learned.length || i % 3 !== 1)
     ) {
       const s = targets[newIndex++ % targets.length];
-      blocks.push({
+      const block: Block<S> = {
         s,
         time,
         kind: pinned ? "focus" : "new",
         label: blocks.some((b) => b.s === s)
           ? "Ohne Hilfe abrufen"
           : "Neu lernen",
-      });
+      };
+      // The final learning slot in each group of three can end with a
+      // short attempt. Keep very short sessions dedicated to the new move.
+      if (time >= 240 && (i % 3 === 2 || (i % 3 === 0 && i + 2 >= count))) {
+        const prSeconds = Math.min(120, Math.floor(time * 0.4));
+        const prSkill = learned
+          .filter(
+            (m) =>
+              m !== s &&
+              (m.unit !== "Sekunden" || (opts.records[m.id] ?? 0) < prSeconds),
+          )
+          .sort(leastUsed)[0];
+        if (prSkill) {
+          block.prSkill = prSkill;
+          block.prSeconds = prSeconds;
+          uses.set(prSkill.id, (uses.get(prSkill.id) ?? 0) + 1);
+        }
+      }
+      blocks.push(block);
       continue;
     }
-    const ordered = queue
-      .slice()
-      .sort((a, b) => (uses.get(a.id) ?? 0) - (uses.get(b.id) ?? 0));
+    const ordered = queue.slice().sort(leastUsed);
     // When the same moves come around again, vary the transitions.
     const previous = blocks.at(-1)?.combo;
     if (

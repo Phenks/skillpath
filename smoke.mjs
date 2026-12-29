@@ -37,6 +37,30 @@ try {
   await page.goto("http://127.0.0.1:" + server.address().port);
   const click = (t) => page.getByText(t, { exact: true }).first().click();
   await page.waitForSelector(".hero");
+  // A single feedback screen after both exercises, with separate times and PR.
+  const mixed = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mixed.route("https://**", (r) => r.abort());
+  await mixed.clock.install();
+  await mixed.goto(page.url());
+  await mixed.evaluate(() => localStorage.setItem("skillpath-v1", JSON.stringify({
+    done: [0], records: {}, log: [], dances: ["Salsa"]
+  })));
+  await mixed.reload();
+  await mixed.locator(".hero .p-button").click();
+  await mixed.getByText("5 min", { exact: true }).click();
+  await mixed.getByText("Training starten", { exact: true }).click();
+  await mixed.locator(".timer").waitFor();
+  await mixed.clock.fastForward(181000);
+  await mixed.locator(".challenge").waitFor();
+  assert.match(await mixed.locator(".session h1").innerText(), /Single Bounce/);
+  await mixed.clock.fastForward(120000);
+  await mixed.getByLabel(/Single Bounce.*Bester Versuch/).fill("42");
+  await mixed.getByText("Training abschließen", { exact: true }).click();
+  const result = await mixed.evaluate(() => JSON.parse(localStorage.getItem("skillpath-v1")));
+  assert.equal(result.records[0], 42);
+  assert.deepEqual(result.log.map(e => e.seconds), [120, 180]);
+  assert.deepEqual(result.done, [0]);
+  await mixed.close();
   await page.screenshot({ path: "dist/home.png" });
   await click("Lernkarte");
   await page.locator(".node[aria-pressed=true]").waitFor();

@@ -27,7 +27,7 @@ function plan(options = {}) {
     blocks.reduce((sum, b) => sum + b.time, 0),
     input.duration * 60,
   );
-  for (const { s, time, label, kind, combo } of blocks) {
+  for (const { s, time, label, kind, combo, prSkill, prSeconds } of blocks) {
     assert.ok(all.includes(s.id));
     assert.ok(Number.isInteger(time) && time > 0);
     assert.ok(label.trim());
@@ -40,7 +40,15 @@ function plan(options = {}) {
       assert.ok(combo.some((move) => move.id === s.id));
       assert.ok(new Set(combo.map((move) => move.id)).size >= 2);
     }
-    for (const move of combo ?? [s]) {
+    if (prSkill) {
+      assert.equal(input.goal, "learn");
+      assert.ok(kind === "new" || kind === "focus");
+      assert.ok(input.done.includes(prSkill.id));
+      assert.notEqual(prSkill.id, s.id);
+      assert.ok(Number.isInteger(prSeconds) && prSeconds > 0);
+      assert.ok(prSeconds <= 120 && prSeconds <= time * 0.4);
+    } else assert.equal(prSeconds, undefined);
+    for (const move of combo ?? (prSkill ? [s, prSkill] : [s])) {
       assert.ok(all.includes(move.id));
       if (move.requires) {
         assert.ok(input.records[move.requires.id] >= move.requires.record);
@@ -85,9 +93,39 @@ test("learning follows catalog order and includes learned practice", () => {
 });
 
 test("three minutes go directly to the requested goal", () => {
-  assert.equal(plan({ duration: 3 })[0].s.id, 27);
+  const [short] = plan({ duration: 3 });
+  assert.equal(short.s.id, 27);
+  assert.equal(short.prSkill, undefined);
   assert.equal(plan({ duration: 3, goal: "review" })[0].s.id, 1);
   assert.ok(plan({ duration: 3, goal: "basic" })[0].s.basicOrder !== undefined);
+});
+
+test("one five-minute focus block ends with an overdue learned record attempt", () => {
+  const [b] = plan({ duration: 5, focus: 27 });
+  assert.equal(b.s.id, 27);
+  assert.equal(b.kind, "focus");
+  assert.equal(b.time - b.prSeconds, 180);
+  assert.equal(b.prSkill.id, 1);
+  assert.equal(b.prSeconds, 120);
+});
+
+test("mixed blocks keep full learning blocks and combinations in the rotation", () => {
+  const blocks = plan({ duration: 30 });
+  assert.deepEqual(
+    blocks.map((b) => !!b.prSkill),
+    [false, false, true, false, false, true],
+  );
+  assert.equal(blocks[1].kind, "combo");
+  assert.notEqual(blocks[2].prSkill.id, blocks[5].prSkill.id);
+});
+
+test("record finales skip missing or unbeatable targets", () => {
+  assert.equal(plan({ duration: 5, done: [], due: [] })[0].prSkill, undefined);
+  assert.equal(plan({ duration: 5, records: { 1: 120 } })[0].prSkill.id, 0);
+  assert.equal(
+    plan({ duration: 5, focus: 0, done: [0] })[0].prSkill,
+    undefined,
+  );
 });
 
 test("long reviews combine learned moves and challenge learned skills", () => {
