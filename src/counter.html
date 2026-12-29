@@ -1,0 +1,27 @@
+<div class="switch">
+  <button class="pill" (click)="toggle()" [attr.aria-pressed]="enabled()">
+    <i class="pi pi-video"></i> {{ enabled() ? "Zähler ausschalten" : "Freihändig zählen" }}
+  </button>
+  <small>Beta · Kamera + Mikrofon</small>
+</div>
+@if (error()) { <p role="alert">{{ error() }}</p> }
+@if (!enabled()) {
+  <p>Nur auf diesem Gerät, ohne Aufnahme. Gilt für die Übungszeiten dieses Trainings.</p>
+}
+<div class="capture" [hidden]="!enabled()">
+  <div class="frame">
+    <video #preview muted autoplay playsinline aria-label="Kameravorschau"></video>
+    <span role="status">{{ running() ? status() : "Pausiert · Sensoren aus" }}</span>
+    <div class="signals">
+      <b [class.on]="cameraPulse">Bewegung</b>
+      <b [class.on]="soundPulse">Ton</b>
+    </div>
+  </div>
+  <div class="results">
+    <div><b>{{ streak.count }}</b>Am Stück</div>
+    <div><b>{{ streak.best }}</b>Beste Serie</div>
+    <div><b>{{ streak.total }}</b>Gesamt</div>
+  </div>
+  <p>Stell das Gerät ruhig auf. Bleib von Kopf bis Fuß mittig im Bild. Teste einfache Sprünge ohne Musik. Beide Signale sollten bei jedem Sprung aufleuchten.</p>
+  <button class="pill" (click)="reset()"><i class="pi pi-refresh"></i> Zähler zurücksetzen</button>
+</div>

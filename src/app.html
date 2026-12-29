@@ -122,7 +122,11 @@
         </section>
         <section class="card pad">
           @if (phase === "practice") {
-            @if (combo) {
+            <app-counter [(enabled)]="handsFree" [running]="!!interval"
+              (measured)="estimate = $event" />
+            @if (handsFree) {
+              <small>Der Zähler schätzt einzelne Sprünge, keine Kombi-Runden oder Mehrfachdurchschläge.</small>
+            } @else if (combo) {
               <strong><i class="pi pi-sync"></i> EINE RUNDE</strong>
               <h2>{{ combo.length }} Skills im Wechsel</h2>
               <p>
@@ -152,7 +156,7 @@
                 Seil aus den Handgelenken.
               </p>
             }
-            @if (!combo && selected.url) {
+            @if (!handsFree && !combo && selected.url) {
               <a [href]="selected.url" target="_blank" rel="noopener"
                 >{{ selected.demo ? "Demo" : "Tutorial" }} öffnen ↗</a
               >
@@ -171,6 +175,14 @@
               </div>
             }
             <h2>Feedback</h2>
+            @if (estimate) {
+              <p>Geschätzte beste Serie · <b>{{ estimate }} Sprünge</b></p>
+              @if (canSuggest) {
+                <button class="pill" (click)="useEstimate()">
+                  {{ estimate }} als Versuch übernehmen
+                </button>
+              }
+            }
             <ng-container *ngTemplateOutlet="entry"></ng-container>
           }
         </section>

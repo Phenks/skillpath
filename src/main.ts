@@ -1,5 +1,7 @@
 import { makePlan, type Block, type Goal } from "./planner";
 import { Diary } from "./diary";
+import { Counter } from "./counter";
+import { ViewChild } from "@angular/core";
 import { Backup, parseBackup } from "./backup";
 import { SelectModule } from "primeng/select";
 import { SkillMap, parents, children } from "./skill-map";
@@ -75,6 +77,7 @@ const key = "skillpath-v1";
   selector: "app-root",
   imports: [
     Diary,
+    Counter,
     Backup,
     SelectModule,
     SkillMap,
@@ -712,6 +715,8 @@ class App {
     if (!c) return;
     this.plan(c.focus, c.goal);
     this.phase = c.phase;
+    this.handsFree = false;
+    this.estimate = 0;
     this.session = c.session;
     this.index = c.index;
     this.skipped = c.skipped;
@@ -842,6 +847,21 @@ class App {
   remaining = 0;
   end = 0;
   interval = 0;
+  @ViewChild(Counter) counter?: Counter;
+  handsFree = false;
+  estimate = 0;
+  get canSuggest() {
+    const skill = this.mixedResult ?? this.selected;
+    return !this.combo && (this.mixedResult || this.learnedNow) &&
+      [0, 27, 3, 4, 28, 29, 30].includes(skill.id) &&
+      skill.unit === "Wiederholungen" &&
+      (this.mixedResult || this.challenge || this.estimate > (this.data.records[skill.id] ?? 0));
+  }
+  useEstimate() {
+    this.hold();
+    this.record = this.estimate;
+    this.checkpoint();
+  }
   clock(n: number) {
     return [Math.floor(n / 60), n % 60]
       .map((v) => String(v).padStart(2, "0"))
@@ -861,9 +881,12 @@ class App {
     this.practiced = 0;
     this.index = 0;
     this.session = Date.now();
+    this.handsFree = false;
     this.begin();
   }
   begin() {
+    this.counter?.reset();
+    this.estimate = 0;
     const b = this.blocks[this.index];
     this.prepare(b.s);
     this.note = "";
@@ -882,6 +905,8 @@ class App {
       const previous = this.remaining;
       this.remaining = Math.max(0, Math.ceil((this.end - Date.now()) / 1000));
       if (previous > this.prTime && this.remaining <= this.prTime && this.prTime) {
+        this.counter?.reset();
+        this.estimate = 0;
         this.prepare(this.current.prSkill!);
         this.checkpoint();
       }

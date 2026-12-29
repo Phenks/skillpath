@@ -119,6 +119,10 @@ try {
   assert.equal(Number((await rest.inputValue()).split(":").at(-1)), 30);
   const preset = async (minutes) => {
     await click(minutes + " min");
+    await page.waitForFunction(
+      (minutes) => document.querySelector(".settings input[type=number]")?.value === String(minutes),
+      minutes,
+    );
     assert.equal(
       await page.locator(".settings input[type=number]").inputValue(),
       String(minutes),
