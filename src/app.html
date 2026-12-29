@@ -743,6 +743,7 @@
     } @else {
       <app-diary
         [log]="data.log"
+        (logChange)="data.log = $event; save()"
         [records]="data.records"
         [skills]="skills"
         (selectSkill)="openSkill($event)"

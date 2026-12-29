@@ -22,12 +22,12 @@
         aria-label="Tagebuch durchsuchen"
         placeholder="Skill, Notiz oder Datum suchen"
         [value]="query()"
-        (input)="query.set($any($event.target).value)"
+        (input)="pending.set(null); query.set($any($event.target).value)"
       />
       <select
         aria-label="Einträge filtern"
         [value]="filter()"
-        (change)="filter.set($any($event.target).value)"
+        (change)="pending.set(null); filter.set($any($event.target).value)"
       >
         @for (f of filters; track f) {
           <option>{{ f }}</option>
@@ -46,7 +46,7 @@
           @if (g.session) {
             <span
               >{{ g.items.length }}
-              {{ g.items.length === 1 ? "Block" : "Blöcke" }} ·
+              {{ g.items.length === 1 ? "Eintrag" : "Einträge" }} ·
               {{ duration(g.seconds) }}</span
             >
           }
@@ -60,9 +60,16 @@
             } @else {
               <b>{{ e.name }}</b>
             }
-            @if (e.session) {
-              <small>{{ duration(e.seconds) }}</small>
-            }
+            <div class="actions">
+              @if (e.session) {
+                <small>{{ duration(e.seconds) }}</small>
+              }
+              <button aria-label="Eintrag löschen" title="Eintrag löschen"
+                [attr.aria-expanded]="pending() === e"
+                (click)="pending.set(pending() === e ? null : e)">
+                <i class="pi pi-trash" aria-hidden="true"></i>
+              </button>
+            </div>
             @if (e.comboIds?.length || e.rounds != null) {
               <div class="combo">
                 @for (id of e.comboIds; track $index) {
@@ -78,6 +85,13 @@
               </div>
             }
             <div class="note">{{ e.text }}</div>
+            @if (pending() === e) {
+              <div class="confirm" (keydown.escape)="pending.set(null)">
+                <span>Eintrag löschen? Lernstand und persönliche Skill-Rekorde bleiben erhalten.</span>
+                <button (click)="pending.set(null)">Abbrechen</button>
+                <button class="remove" (click)="remove(e)">Endgültig löschen</button>
+              </div>
+            }
           </div>
         }
       </article>

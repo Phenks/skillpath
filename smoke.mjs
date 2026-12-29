@@ -261,6 +261,27 @@ try {
   assert.equal(saved.log[1].rounds, 12);
   assert.match(saved.log[0].text, /Rekord: 90/);
   for (const id of saved.log[1].comboIds) assert(saved.reviews[id].due > 3);
+  const diary = page.locator("app-diary");
+  const comboEntry = diary.locator(".item").filter({ hasText: "12 Runden" });
+  const removeEntry = comboEntry.getByLabel("Eintrag löschen", { exact: true });
+  const readProfile = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem("skillpath-v1")));
+  await removeEntry.click();
+  await diary.getByRole("button", { name: "Abbrechen", exact: true }).click();
+  await removeEntry.waitFor();
+  assert.deepEqual((await readProfile()).log, saved.log);
+  await removeEntry.click();
+  await diary.getByRole("button", { name: "Endgültig löschen" }).click();
+  await comboEntry.waitFor({ state: "detached" });
+  await page.reload();
+  await click("Tagebuch");
+  await diary.locator(".item").first().waitFor();
+  assert.equal(await comboEntry.count(), 0);
+  const afterDelete = await readProfile();
+  assert.deepEqual(afterDelete.log, saved.log.filter((_, i) => i !== 1));
+  assert.deepEqual(afterDelete.records, saved.records);
+  assert.deepEqual(afterDelete.done, saved.done);
+  assert.deepEqual(afterDelete.reviews, saved.reviews);
   await page.getByLabel("Konto").click();
   await page.getByText("Gastprofil").waitFor();
   const file = page.locator("input[type=file]");

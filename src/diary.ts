@@ -24,6 +24,13 @@ export class Diary {
   readonly skills = input.required<Skill[]>();
   readonly records = input.required<Record<number, number>>();
   readonly selectSkill = output<number>();
+  readonly logChange = output<Entry[]>();
+  readonly pending = signal<Entry | null>(null);
+  remove(entry: Entry) {
+    if (this.pending() !== entry) return;
+    this.pending.set(null);
+    this.logChange.emit(this.log().filter((item) => item !== entry));
+  }
   readonly query = signal("");
   readonly filter = signal("Alle");
   readonly filters = [
